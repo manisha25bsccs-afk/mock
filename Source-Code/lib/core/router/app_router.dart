@@ -23,6 +23,10 @@ import '../../features/pets/screens/pet_form_screen.dart';
 import '../../features/photos/screens/photo_comparison_screen.dart';
 import '../../features/photos/screens/photos_gallery_screen.dart';
 import '../../features/photos/screens/upload_photo_screen.dart';
+import '../../features/profile/screens/about_screen.dart';
+import '../../features/profile/screens/addresses_screen.dart';
+import '../../features/profile/screens/edit_profile_screen.dart';
+import '../../features/profile/screens/help_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/recurring/screens/recurring_schedules_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
@@ -102,6 +106,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/notifications',
         builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/profile/edit',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/profile/addresses',
+        builder: (context, state) => const AddressesScreen(),
+      ),
+      GoRoute(
+        path: '/profile/help',
+        builder: (context, state) => const HelpScreen(),
+      ),
+      GoRoute(
+        path: '/profile/about',
+        builder: (context, state) => const AboutScreen(),
       ),
       GoRoute(
         path: '/packages',

@@ -163,7 +163,8 @@ void main() {
       matching: find.text('Profile'),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Dark Mode'), findsOneWidget);
-    expect(find.text('Design System Showcase'), findsOneWidget);
+    expect(find.text('Profile & Settings'), findsOneWidget);
+    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Saved Addresses'), findsOneWidget);
   });
 }

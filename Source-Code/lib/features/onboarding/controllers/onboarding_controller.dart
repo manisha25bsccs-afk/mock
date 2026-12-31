@@ -172,6 +172,24 @@ class OnboardingController extends Notifier<OnboardingState> {
     return UserProfile.guest;
   }
 
+  Future<void> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+    required String preferredArea,
+  }) async {
+    final current = state.user ?? UserProfile.guest;
+    final updated = current.copyWith(
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone.replaceAll(RegExp(r'\D'), ''),
+      preferredArea: preferredArea.trim(),
+      isGuest: false,
+    );
+    state = state.copyWith(user: updated);
+    await _persistUser(updated);
+  }
+
   Future<void> signOut() async {
     state = state.copyWith(clearUser: true);
     try {
