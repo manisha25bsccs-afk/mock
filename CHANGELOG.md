@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8b73c8a] - 2026-12-31 15:27:56 IST
+
+- **Progression**: `ee69260` --> `1263c81` --> `8b73c8a`
+- **Old Commit Hash**: `ee69260` (changelog commit: `1263c81`)
+- **New Commit Hash**: `8b73c8a`
+- **Timestamp (IST)**: `2026-12-31 15:27:56 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented GroomGo offline-first persistence via LocalDatabaseService (schema-versioned SharedPreferences document store covering pets, bookings, schedules, packages, photos, notifications, addresses, and themeMode).
+Added PetBooking JSON serialization, persisted every booking mutation in HomeController and theme changes in ThemeModeController, and wired parallel startup hydration of all 8 controllers in SplashScreen.
+Added offline_database_test.dart verifying full app-restart survival across ProviderContainers, with zero analyzer issues and 45/45 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__15-07-36.log (543 bytes, last written 15:16:29 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [ee69260] - 2026-12-31 15:24:48 IST
 
 - **Progression**: `b214ea7` --> `5f2f26d` --> `ee69260`
