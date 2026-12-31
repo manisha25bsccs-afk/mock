@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c449cfd] - 2026-12-31 12:29:36 IST
+
+- **Progression**: `f210994` --> `2e5faa6` --> `c449cfd`
+- **Old Commit Hash**: `f210994` (changelog commit: `2e5faa6`)
+- **New Commit Hash**: `c449cfd`
+- **Timestamp (IST)**: `2026-12-31 12:29:36 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Built the GroomGo onboarding and local auth flow: SplashScreen, 3-slide OnboardingScreen, WelcomeScreen, LoginScreen, RegisterScreen, and HomePlaceholderScreen.
+Added immutable UserProfile model, shared FormValidators helpers, and Riverpod OnboardingController backed by SharedPreferences for session hydration and persistence.
+Fixed narrow-viewport footer link overflows by using Wrap and verified with zero analyzer issues and 12/12 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__12-12-31.log (11 bytes, last written 12:12:34 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [f210994] - 2026-12-31 12:23:25 IST
 
 - **Progression**: `da679bd` --> `e9548d7` --> `f210994`
