@@ -251,6 +251,11 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         subtitle: 'Complete booking in 6 quick steps',
         showDivider: true,
         actions: [
+          IconButton(
+            tooltip: 'Recurring schedules',
+            icon: const Icon(Icons.event_repeat_rounded),
+            onPressed: () => context.push('/recurring'),
+          ),
           TextButton(
             onPressed: () => context.push('/packages'),
             child: const Text('Packages'),

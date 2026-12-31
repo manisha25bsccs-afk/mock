@@ -23,6 +23,7 @@ import '../../features/photos/screens/photo_comparison_screen.dart';
 import '../../features/photos/screens/photos_gallery_screen.dart';
 import '../../features/photos/screens/upload_photo_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
+import '../../features/recurring/screens/recurring_schedules_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
 import '../../features/tracking/screens/arrival_tracking_screen.dart';
 import 'main_shell_scaffold.dart';
@@ -88,6 +89,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/history',
         builder: (context, state) => GroomingHistoryScreen(
+          initialPetId: state.uri.queryParameters['petId'],
+        ),
+      ),
+      GoRoute(
+        path: '/recurring',
+        builder: (context, state) => RecurringSchedulesScreen(
           initialPetId: state.uri.queryParameters['petId'],
         ),
       ),
