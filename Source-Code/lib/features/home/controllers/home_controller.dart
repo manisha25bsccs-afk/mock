@@ -1,9 +1,7 @@
-import 'dart:convert';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../data/local_database_service.dart';
 import '../../../data/mock_home_data.dart';
 import '../../../data/pet_breeds.dart';
 import '../../../models/grooming_models.dart';
@@ -79,7 +77,7 @@ class HomeState extends Equatable {
 }
 
 class HomeController extends Notifier<HomeState> {
-  static const _petsStorageKey = 'groomgo_pets_v1';
+  final _db = LocalDatabaseService();
   int _nextBookingSeq = 5001;
 
   @override
@@ -90,24 +88,20 @@ class HomeController extends Notifier<HomeState> {
     );
   }
 
-  /// Loads persisted pets if available, keeping seeded pets on first run.
-  Future<void> hydratePets() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_petsStorageKey);
-      if (raw == null || raw.isEmpty) return;
-      final decoded = jsonDecode(raw);
-      if (decoded is List) {
-        final loaded = decoded
-            .whereType<Map<String, dynamic>>()
-            .map(Pet.fromJson)
-            .toList();
-        state = state.copyWith(pets: loaded);
-      }
-    } catch (_) {
-      // Fall back to in-memory seeded pets in test/restricted environments.
-    }
+  /// Loads persisted pets and bookings if available, keeping seeds on first run.
+  Future<void> hydrate() async {
+    final savedPets = await _db.readCollection(LocalDatabaseService.petsKey);
+    final savedBookings =
+        await _db.readCollection(LocalDatabaseService.bookingsKey);
+
+    state = state.copyWith(
+      pets: savedPets?.map(Pet.fromJson).toList() ?? state.pets,
+      bookings: savedBookings?.map(PetBooking.fromJson).toList() ?? state.bookings,
+    );
   }
+
+  /// Backward-compatible alias for [hydrate].
+  Future<void> hydratePets() => hydrate();
 
   void selectCategory(String categoryId) {
     state = state.copyWith(selectedCategoryId: categoryId);
@@ -234,13 +228,17 @@ class HomeController extends Notifier<HomeState> {
   }
 
   Future<void> _persistPets(List<Pet> pets) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final encoded = jsonEncode(pets.map((p) => p.toJson()).toList());
-      await prefs.setString(_petsStorageKey, encoded);
-    } catch (_) {
-      // Ignore storage failures in test/restricted environments.
-    }
+    await _db.writeCollection(
+      LocalDatabaseService.petsKey,
+      pets.map((p) => p.toJson()).toList(),
+    );
+  }
+
+  Future<void> _persistBookings(List<PetBooking> bookings) async {
+    await _db.writeCollection(
+      LocalDatabaseService.bookingsKey,
+      bookings.map((b) => b.toJson()).toList(),
+    );
   }
 
   PetBooking addBooking({
@@ -279,25 +277,27 @@ class HomeController extends Notifier<HomeState> {
       specialInstructions: specialInstructions.trim(),
       promoCode: promoCode,
     );
-    state = state.copyWith(bookings: [booking, ...state.bookings]);
+    final updated = [booking, ...state.bookings];
+    state = state.copyWith(bookings: updated);
+    _persistBookings(updated);
     return booking;
   }
 
   void cancelBooking(String bookingId, {String reason = ''}) {
-    state = state.copyWith(
-      bookings: state.bookings
-          .map(
-            (b) => b.id == bookingId
-                ? b.copyWith(
-                    status: BookingStatus.cancelled,
-                    cancellationReason: reason.trim().isEmpty
-                        ? 'Cancelled by customer'
-                        : reason.trim(),
-                  )
-                : b,
-          )
-          .toList(),
-    );
+    final updated = state.bookings
+        .map(
+          (b) => b.id == bookingId
+              ? b.copyWith(
+                  status: BookingStatus.cancelled,
+                  cancellationReason: reason.trim().isEmpty
+                      ? 'Cancelled by customer'
+                      : reason.trim(),
+                )
+              : b,
+        )
+        .toList();
+    state = state.copyWith(bookings: updated);
+    _persistBookings(updated);
   }
 
   void rescheduleBooking(
@@ -305,27 +305,27 @@ class HomeController extends Notifier<HomeState> {
     required String dateLabel,
     required String timeSlot,
   }) {
-    state = state.copyWith(
-      bookings: state.bookings
-          .map(
-            (b) => b.id == bookingId
-                ? b.copyWith(dateLabel: dateLabel, timeSlot: timeSlot)
-                : b,
-          )
-          .toList(),
-    );
+    final updated = state.bookings
+        .map(
+          (b) => b.id == bookingId
+              ? b.copyWith(dateLabel: dateLabel, timeSlot: timeSlot)
+              : b,
+        )
+        .toList();
+    state = state.copyWith(bookings: updated);
+    _persistBookings(updated);
   }
 
   void completeBooking(String bookingId) {
-    state = state.copyWith(
-      bookings: state.bookings
-          .map(
-            (b) => b.id == bookingId
-                ? b.copyWith(status: BookingStatus.completed)
-                : b,
-          )
-          .toList(),
-    );
+    final updated = state.bookings
+        .map(
+          (b) => b.id == bookingId
+              ? b.copyWith(status: BookingStatus.completed)
+              : b,
+        )
+        .toList();
+    state = state.copyWith(bookings: updated);
+    _persistBookings(updated);
   }
 }
 

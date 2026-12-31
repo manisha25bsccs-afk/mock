@@ -7,6 +7,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/theme_provider.dart';
+import '../../../data/local_database_service.dart';
+import '../../home/controllers/home_controller.dart';
+import '../../notifications/controllers/notifications_controller.dart';
+import '../../packages/controllers/packages_controller.dart';
+import '../../photos/controllers/grooming_photos_controller.dart';
+import '../../profile/controllers/addresses_controller.dart';
+import '../../recurring/controllers/recurring_schedules_controller.dart';
 import '../controllers/onboarding_controller.dart';
 
 /// Branded splash screen that hydrates local session state and routes forward.
@@ -40,7 +48,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   }
 
   Future<void> _boot() async {
-    await ref.read(onboardingControllerProvider.notifier).hydrate();
+    await LocalDatabaseService().ensureSchema();
+    await Future.wait([
+      ref.read(themeModeProvider.notifier).hydrate(),
+      ref.read(onboardingControllerProvider.notifier).hydrate(),
+      ref.read(homeControllerProvider.notifier).hydrate(),
+      ref.read(packagesControllerProvider.notifier).hydrate(),
+      ref.read(groomingPhotosProvider.notifier).hydrate(),
+      ref.read(recurringSchedulesProvider.notifier).hydrate(),
+      ref.read(notificationsProvider.notifier).hydrate(),
+      ref.read(addressesProvider.notifier).hydrate(),
+    ]);
     _timer = Timer(const Duration(milliseconds: 1200), _navigateNext);
   }
 

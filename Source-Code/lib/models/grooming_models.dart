@@ -136,6 +136,62 @@ class PetBooking extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'bookingCode': bookingCode,
+      'petName': petName,
+      'petSpecies': petSpecies.name,
+      'serviceName': serviceName,
+      'categoryId': categoryId,
+      'studioName': studioName,
+      'dateLabel': dateLabel,
+      'timeSlot': timeSlot,
+      'durationMinutes': durationMinutes,
+      'price': price,
+      'status': status.name,
+      'petSizeLabel': petSizeLabel,
+      'serviceMode': serviceMode,
+      'serviceAddress': serviceAddress,
+      'pincode': pincode,
+      'specialInstructions': specialInstructions,
+      'promoCode': promoCode,
+      'cancellationReason': cancellationReason,
+      'createdAtLabel': createdAtLabel,
+    };
+  }
+
+  factory PetBooking.fromJson(Map<String, dynamic> json) {
+    return PetBooking(
+      id: json['id'] as String? ?? '',
+      bookingCode: json['bookingCode'] as String? ?? '',
+      petName: json['petName'] as String? ?? 'Pet',
+      petSpecies: PetSpecies.values.firstWhere(
+        (s) => s.name == json['petSpecies'],
+        orElse: () => PetSpecies.dog,
+      ),
+      serviceName: json['serviceName'] as String? ?? 'Grooming Service',
+      categoryId: json['categoryId'] as String? ?? 'basic_bath',
+      studioName: json['studioName'] as String? ?? 'PawSpa Atelier',
+      dateLabel: json['dateLabel'] as String? ?? '',
+      timeSlot: json['timeSlot'] as String? ?? '',
+      durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 60,
+      price: (json['price'] as num?)?.toDouble() ?? 0,
+      status: BookingStatus.values.firstWhere(
+        (st) => st.name == json['status'],
+        orElse: () => BookingStatus.upcoming,
+      ),
+      petSizeLabel: json['petSizeLabel'] as String? ?? 'Small',
+      serviceMode: json['serviceMode'] as String? ?? 'Home Service',
+      serviceAddress: json['serviceAddress'] as String? ?? '',
+      pincode: json['pincode'] as String? ?? '',
+      specialInstructions: json['specialInstructions'] as String? ?? '',
+      promoCode: json['promoCode'] as String?,
+      cancellationReason: json['cancellationReason'] as String? ?? '',
+      createdAtLabel: json['createdAtLabel'] as String? ?? 'Dec 31, 2026',
+    );
+  }
+
   @override
   List<Object?> get props => [
         id,
