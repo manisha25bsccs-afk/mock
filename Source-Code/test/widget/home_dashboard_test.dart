@@ -8,6 +8,13 @@ void main() {
   testWidgets(
       'Home Dashboard displays welcome, promos, quick actions, pets, categories and bookings',
       (tester) async {
+    tester.view.physicalSize = const Size(430, 932);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -37,10 +44,11 @@ void main() {
     expect(find.text('Luna'), findsAtLeastNWidgets(1));
 
     await tester.scrollUntilVisible(
-      find.text('Grooming Categories'),
+      find.text('Bath & Brush'),
       250,
       scrollable: listScroll,
     );
+    expect(find.text('Grooming Categories'), findsOneWidget);
     expect(find.text('Bath & Brush'), findsOneWidget);
     expect(find.text('Full Groom'), findsOneWidget);
 
@@ -57,12 +65,23 @@ void main() {
     expect(find.text('Signature Full Groom'), findsOneWidget);
     expect(find.text('Gentle Coat Brush & Nail Trim'), findsOneWidget);
 
+    // Scroll to Featured Groomers section
+    await tester.scrollUntilVisible(
+      find.text('Featured Groomers'),
+      250,
+      scrollable: listScroll,
+    );
+    expect(find.text('Featured Groomers'), findsOneWidget);
+    expect(find.text('Rhea Nair'), findsOneWidget);
+
     // Scroll back up to category strip and filter by Nail Trim
     await tester.scrollUntilVisible(
       find.text('Nail Trim'),
       -250,
       scrollable: listScroll,
     );
+    await tester.ensureVisible(find.text('Nail Trim'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Nail Trim'));
     await tester.pumpAndSettle();
 

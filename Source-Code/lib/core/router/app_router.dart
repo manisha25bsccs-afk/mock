@@ -5,6 +5,8 @@ import '../../features/booking/screens/booking_confirmation_screen.dart';
 import '../../features/booking/screens/booking_detail_screen.dart';
 import '../../features/booking/screens/bookings_screen.dart';
 import '../../features/design_system/screens/design_system_screen.dart';
+import '../../features/groomers/screens/groomer_detail_screen.dart';
+import '../../features/groomers/screens/groomers_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/onboarding/screens/login_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
@@ -48,6 +50,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/design-system',
         builder: (context, state) => const DesignSystemScreen(),
+      ),
+      GoRoute(
+        path: '/groomers',
+        builder: (context, state) => const GroomersScreen(),
+      ),
+      GoRoute(
+        path: '/groomers/:id',
+        builder: (context, state) => GroomerDetailScreen(
+          groomerId: state.pathParameters['id']!,
+        ),
       ),
       GoRoute(
         path: '/packages',

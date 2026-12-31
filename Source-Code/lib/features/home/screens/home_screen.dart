@@ -7,8 +7,10 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../../data/mock_groomers_data.dart';
 import '../../../data/mock_home_data.dart';
 import '../../../models/grooming_models.dart';
+import '../../groomers/widgets/groomer_card.dart';
 import '../../onboarding/controllers/onboarding_controller.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/category_strip.dart';
@@ -225,6 +227,29 @@ class HomeScreen extends ConsumerWidget {
               ),
               if (i < upcoming.length - 1) const SizedBox(height: AppSpacing.md),
             ],
+          const SizedBox(height: AppSpacing.xxl),
+
+          SectionHeader(
+            title: 'Featured Groomers',
+            subtitle: 'Sample specialist profiles',
+            actionLabel: 'See all',
+            onActionTap: () => context.push('/groomers'),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final groomer in MockGroomersData.sampleGroomers) ...[
+                  GroomerCompactCard(
+                    groomer: groomer,
+                    onTap: () => context.push('/groomers/${groomer.id}'),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );

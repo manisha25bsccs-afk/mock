@@ -117,6 +117,14 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 Divider(height: 1, color: colors.border),
                 ListTile(
+                  leading: Icon(Icons.badge_outlined, color: colors.accent),
+                  title: const Text('Groomer Profiles'),
+                  subtitle: const Text('Meet our sample specialists'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/groomers'),
+                ),
+                Divider(height: 1, color: colors.border),
+                ListTile(
                   leading: Icon(Icons.palette_outlined, color: colors.accent),
                   title: const Text('Design System Showcase'),
                   subtitle: const Text('Colors, typography & components'),
