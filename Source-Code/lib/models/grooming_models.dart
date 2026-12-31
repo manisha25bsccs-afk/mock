@@ -62,6 +62,12 @@ class PetBooking extends Equatable {
     required this.durationMinutes,
     required this.price,
     required this.status,
+    this.petSizeLabel = 'Small',
+    this.serviceMode = 'In-Studio',
+    this.serviceAddress = '',
+    this.pincode = '',
+    this.specialInstructions = '',
+    this.promoCode,
   });
 
   final String id;
@@ -76,6 +82,18 @@ class PetBooking extends Equatable {
   final int durationMinutes;
   final double price;
   final BookingStatus status;
+  final String petSizeLabel;
+  final String serviceMode;
+  final String serviceAddress;
+  final String pincode;
+  final String specialInstructions;
+  final String? promoCode;
+
+  String get displayAddress => serviceAddress.trim().isNotEmpty
+      ? (pincode.trim().isNotEmpty
+          ? '${serviceAddress.trim()} - ${pincode.trim()}'
+          : serviceAddress.trim())
+      : studioName;
 
   PetBooking copyWith({BookingStatus? status}) {
     return PetBooking(
@@ -91,6 +109,12 @@ class PetBooking extends Equatable {
       durationMinutes: durationMinutes,
       price: price,
       status: status ?? this.status,
+      petSizeLabel: petSizeLabel,
+      serviceMode: serviceMode,
+      serviceAddress: serviceAddress,
+      pincode: pincode,
+      specialInstructions: specialInstructions,
+      promoCode: promoCode,
     );
   }
 
@@ -108,5 +132,11 @@ class PetBooking extends Equatable {
         durationMinutes,
         price,
         status,
+        petSizeLabel,
+        serviceMode,
+        serviceAddress,
+        pincode,
+        specialInstructions,
+        promoCode,
       ];
 }

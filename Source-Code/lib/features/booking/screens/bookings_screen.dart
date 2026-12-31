@@ -54,9 +54,30 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
             Text(booking.serviceName, style: context.textTheme.headlineSmall),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'For ${booking.petName} · ${booking.studioName}',
+              'For ${booking.petName} (${booking.petSizeLabel}) · ${booking.serviceMode}',
               style: context.textTheme.bodyMedium,
             ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              booking.displayAddress,
+              style: context.textTheme.bodySmall,
+            ),
+            if (booking.specialInstructions.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.sm + 2),
+                decoration: BoxDecoration(
+                  color: context.groomColors.accentTint,
+                  borderRadius: AppRadii.button,
+                ),
+                child: Text(
+                  'Instructions: ${booking.specialInstructions}',
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: context.colorScheme.onSurface,
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: AppSpacing.lg),
             AppCard(
               variant: AppCardVariant.muted,

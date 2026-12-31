@@ -244,6 +244,12 @@ class HomeController extends Notifier<HomeState> {
     required String timeSlot,
     required double finalPrice,
     int durationMinutes = 60,
+    String petSizeLabel = 'Small',
+    String serviceMode = 'Home Service',
+    String serviceAddress = '',
+    String pincode = '',
+    String specialInstructions = '',
+    String? promoCode,
   }) {
     final code = 'GG-${_nextBookingSeq++}';
     final booking = PetBooking(
@@ -259,6 +265,12 @@ class HomeController extends Notifier<HomeState> {
       durationMinutes: durationMinutes,
       price: finalPrice,
       status: BookingStatus.upcoming,
+      petSizeLabel: petSizeLabel,
+      serviceMode: serviceMode,
+      serviceAddress: serviceAddress.trim(),
+      pincode: pincode.trim(),
+      specialInstructions: specialInstructions.trim(),
+      promoCode: promoCode,
     );
     state = state.copyWith(bookings: [booking, ...state.bookings]);
     return booking;

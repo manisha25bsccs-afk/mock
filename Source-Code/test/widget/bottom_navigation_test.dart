@@ -103,16 +103,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1. Select Pet'), findsOneWidget);
 
-    // Confirm a new booking on Schedule -> jumps to Bookings
+    // Fill saved address so validation passes
+    final scheduleScroll = find
+        .descendant(
+          of: find.byType(ScheduleScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    final useSavedBtn = find.text('Use Saved');
+    await tester.scrollUntilVisible(
+      useSavedBtn,
+      300,
+      scrollable: scheduleScroll,
+    );
+    await tester.ensureVisible(useSavedBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(useSavedBtn);
+    await tester.pumpAndSettle();
+
+    // Confirm a new booking on Schedule -> dialog -> View Bookings
     final confirmBtn = find.text('Confirm Booking');
     await tester.scrollUntilVisible(
       confirmBtn,
-      250,
-      scrollable: find.byType(Scrollable).first,
+      300,
+      scrollable: scheduleScroll,
     );
     await tester.ensureVisible(confirmBtn);
     await tester.pumpAndSettle();
     await tester.tap(confirmBtn);
+    await tester.pumpAndSettle();
+    expect(find.text('Booking Confirmed'), findsOneWidget);
+    await tester.tap(find.text('View Bookings'));
     await tester.pumpAndSettle();
     expect(find.text('3 upcoming'), findsOneWidget);
 
