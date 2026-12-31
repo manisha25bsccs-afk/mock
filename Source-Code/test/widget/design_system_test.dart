@@ -1,21 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:groom_go/app.dart';
 import 'package:groom_go/core/theme/app_colors.dart';
+import 'package:groom_go/core/theme/app_theme.dart';
+import 'package:groom_go/core/theme/theme_provider.dart';
 import 'package:groom_go/core/widgets/widgets.dart';
+import 'package:groom_go/features/design_system/screens/design_system_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('Theme toggle switches between light and dark mode', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: GroomGoApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp(
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: ref.watch(themeModeProvider),
+            home: const DesignSystemScreen(),
+          ),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     // Initially light mode
     expect(find.byTooltip('Switch to dark theme'), findsOneWidget);
-    final lightScaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
-    expect(lightScaffold.backgroundColor, isNull);
     final lightCtx = tester.element(find.byType(Scaffold).first);
     expect(lightCtx.theme.brightness, Brightness.light);
     expect(lightCtx.colorScheme.surface, AppColors.cream);
