@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9f54d21] - 2026-12-31 14:56:17 IST
+
+- **Progression**: `074f978` --> `3828e4e` --> `9f54d21`
+- **Old Commit Hash**: `074f978` (changelog commit: `3828e4e`)
+- **New Commit Hash**: `9f54d21`
+- **Timestamp (IST)**: `2026-12-31 14:56:17 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented GroomGo Grooming Photos (/photos, /photos/upload, /photos/:id) with before-and-after uploads via image_picker, pet-filterable gallery, interactive BeforeAfterSlider and SideBySideComparison views, and SharedPreferences persistence.
+Added GroomingPhotoSet model, bundled sample transformations (assets/images/milo_*.jpg, luna_*.jpg) with SAMPLE disclosure, and GroomingPhotosController linking photos to pets and bookings.
+Connected Before & After Photos sections inside PetDetailScreen and BookingDetailScreen plus HomeScreen/ProfileScreen links; fixed dropdown overflow and verified with zero analyzer issues and 35/35 passing tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__14-24-56.log (192 bytes, last written 14:24:56 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [074f978] - 2026-12-31 14:50:15 IST
 
 - **Progression**: `06ffe8f` --> `5715285` --> `074f978`
