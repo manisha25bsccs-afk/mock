@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bb27b6d] - 2026-12-31 13:06:19 IST
+
+- **Progression**: `d4f359d` --> `e5dc02a` --> `bb27b6d`
+- **Old Commit Hash**: `d4f359d` (changelog commit: `e5dc02a`)
+- **New Commit Hash**: `bb27b6d`
+- **Timestamp (IST)**: `2026-12-31 13:06:19 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Created the 5 GroomGo grooming packages (Basic Bath, Full Grooming, Nail Care, Tick Treatment, Premium Spa) with rich descriptions, included services checklists, PetSize dynamic pricing (Small/Medium/Large), species filtering, and editable base prices/durations/descriptions.
+Added GroomingPackage model, MockPackagesData, PackagesController (SharedPreferences persistence & resetDefaults), ConfigurePackageSheet, PackagesScreen (/packages), and PackageDetailScreen (/packages/:id).
+Connected /packages links from HomeScreen and upgraded ScheduleScreen to book live configurable packages with ?packageId= pre-selection; fixed hero price Row overflow with Wrap and verified with zero analyzer issues and 25/25 passing tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file is 2026-12-31__13-05-11.log (1 byte, last written 13:05:11 IST), following 2026-12-31__12-12-31.log (11 bytes).
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [d4f359d] - 2026-12-31 13:00:39 IST
 
 - **Progression**: `69ae1a9` --> `e6c32ea` --> `d4f359d`
