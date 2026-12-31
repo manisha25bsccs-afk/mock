@@ -38,8 +38,8 @@ void main() {
     await tester.ensureVisible(find.text('Continue as Guest'));
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
-    expect(find.text('GUEST SESSION'), findsOneWidget);
     expect(find.text('Hello, Guest'), findsOneWidget);
+    expect(find.text('Promotions & Offers'), findsOneWidget);
   });
 
   testWidgets('Login screen validates empty/invalid fields before submit',
