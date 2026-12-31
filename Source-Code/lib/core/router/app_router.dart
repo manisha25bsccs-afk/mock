@@ -7,6 +7,7 @@ import '../../features/booking/screens/bookings_screen.dart';
 import '../../features/design_system/screens/design_system_screen.dart';
 import '../../features/groomers/screens/groomer_detail_screen.dart';
 import '../../features/groomers/screens/groomers_screen.dart';
+import '../../features/history/screens/grooming_history_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/onboarding/screens/login_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
@@ -82,6 +83,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/photos/:id',
         builder: (context, state) => PhotoComparisonScreen(
           photoSetId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/history',
+        builder: (context, state) => GroomingHistoryScreen(
+          initialPetId: state.uri.queryParameters['petId'],
         ),
       ),
       GoRoute(

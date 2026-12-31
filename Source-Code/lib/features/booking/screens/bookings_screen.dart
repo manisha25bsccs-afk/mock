@@ -58,6 +58,11 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
         showDivider: true,
         actions: [
           IconButton(
+            tooltip: 'Grooming history',
+            icon: const Icon(Icons.history_rounded),
+            onPressed: () => context.push('/history'),
+          ),
+          IconButton(
             tooltip: 'Schedule new booking',
             icon: const Icon(Icons.add_rounded),
             onPressed: () => context.go('/schedule'),

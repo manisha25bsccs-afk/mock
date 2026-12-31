@@ -125,6 +125,14 @@ class ProfileScreen extends ConsumerWidget {
                 ),
                 Divider(height: 1, color: colors.border),
                 ListTile(
+                  leading: Icon(Icons.history_rounded, color: colors.accent),
+                  title: const Text('Grooming History'),
+                  subtitle: const Text('Past visits, notes & photos'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/history'),
+                ),
+                Divider(height: 1, color: colors.border),
+                ListTile(
                   leading: Icon(Icons.photo_library_outlined, color: colors.accent),
                   title: const Text('Grooming Photos'),
                   subtitle: const Text('Before & after gallery'),
