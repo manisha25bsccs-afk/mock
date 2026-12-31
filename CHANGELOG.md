@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [074f978] - 2026-12-31 14:50:15 IST
+
+- **Progression**: `06ffe8f` --> `5715285` --> `074f978`
+- **Old Commit Hash**: `06ffe8f` (changelog commit: `5715285`)
+- **New Commit Hash**: `074f978`
+- **Timestamp (IST)**: `2026-12-31 14:50:15 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Built GroomGo Arrival Tracking (/bookings/:id/track) with clearly labelled simulation mode: ArrivalStage and ArrivalTrackingState models, ArrivalTrackingController (play/pause/tick/next stage/jump/reset), SimulatedMapView (CustomPainter route, zoom/recenter, SIMULATED GPS badge), and interactive 5-stage ArrivalTimeline.
+Added ETA hero banner with progress bar, simulation disclaimer, playback controls, and assigned sample groomer card with tap-to-copy fictional phone.
+Connected Track Arrival CTAs from BookingConfirmationScreen, BookingDetailScreen, and BookingsScreen; verified with zero analyzer issues and 32/32 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__14-24-56.log (192 bytes, last written 14:24:56 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [06ffe8f] - 2026-12-31 14:33:01 IST
 
 - **Progression**: `3819b92` --> `d4a96b0` --> `06ffe8f`
