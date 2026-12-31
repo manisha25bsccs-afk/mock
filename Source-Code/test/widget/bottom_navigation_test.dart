@@ -110,6 +110,8 @@ void main() {
       250,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(confirmBtn);
+    await tester.pumpAndSettle();
     await tester.tap(confirmBtn);
     await tester.pumpAndSettle();
     expect(find.text('3 upcoming'), findsOneWidget);

@@ -6,12 +6,16 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../../data/mock_home_data.dart';
+import '../../../models/grooming_models.dart';
+import '../../../models/grooming_package.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../packages/controllers/packages_controller.dart';
 
-/// Interactive grooming appointment scheduler tab.
+/// Interactive grooming appointment scheduler tab using live configurable packages.
 class ScheduleScreen extends ConsumerStatefulWidget {
-  const ScheduleScreen({super.key});
+  const ScheduleScreen({super.key, this.initialPackageId});
+
+  final String? initialPackageId;
 
   @override
   ConsumerState<ScheduleScreen> createState() => _ScheduleScreenState();
@@ -35,17 +39,28 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   ];
 
   int _petIndex = 0;
-  int _serviceIndex = 0;
+  int _packageIndex = 0;
   int _dateIndex = 1;
   int _slotIndex = 1;
   final _promoCtrl = TextEditingController();
   double _discountAmount = 0;
   String? _promoMessage;
+  String? _appliedInitialId;
 
   @override
   void dispose() {
     _promoCtrl.dispose();
     super.dispose();
+  }
+
+  void _syncInitialPackage(List<GroomingPackage> packages) {
+    final target = widget.initialPackageId;
+    if (target == null || target == _appliedInitialId) return;
+    final idx = packages.indexWhere((p) => p.id == target);
+    if (idx >= 0) {
+      _packageIndex = idx;
+      _appliedInitialId = target;
+    }
   }
 
   void _applyPromo(double basePrice) {
@@ -70,9 +85,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   @override
   Widget build(BuildContext context) {
     final homeState = ref.watch(homeControllerProvider);
+    final packagesState = ref.watch(packagesControllerProvider);
     final pets = homeState.pets;
-    final services = MockHomeData.categories.skip(1).toList();
+    final packages = packagesState.packages;
+    final activeSize = packagesState.selectedSize;
     final colors = context.groomColors;
+
+    _syncInitialPackage(packages);
 
     if (pets.isEmpty) {
       return Scaffold(
@@ -88,16 +107,23 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     }
 
     final safePetIdx = _petIndex.clamp(0, pets.length - 1);
+    final safePkgIdx = _packageIndex.clamp(0, packages.length - 1);
     final selectedPet = pets[safePetIdx];
-    final selectedService = services[_serviceIndex];
-    final basePrice = selectedService.startingPrice;
+    final selectedPackage = packages[safePkgIdx];
+    final basePrice = selectedPackage.priceForSize(activeSize);
     final total = (basePrice - _discountAmount).clamp(0.0, double.infinity);
 
     return Scaffold(
-      appBar: const AppTopBar(
+      appBar: AppTopBar(
         title: 'Schedule',
         subtitle: 'Book a grooming visit in seconds',
         showDivider: true,
+        actions: [
+          TextButton(
+            onPressed: () => context.push('/packages'),
+            child: const Text('Packages'),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.pagePadding),
@@ -118,24 +144,43 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
 
-          const SectionHeader(title: '2. Grooming Package'),
+          SectionHeader(
+            title: '2. Grooming Package',
+            subtitle: 'Size tier: ${activeSize.label}',
+            actionLabel: 'Details',
+            onActionTap: () =>
+                context.push('/packages/${selectedPackage.id}'),
+          ),
           const SizedBox(height: AppSpacing.md),
-          for (var i = 0; i < services.length; i++) ...[
+          AppSegmentedTabs(
+            labels: [for (final s in PetSize.values) s.label],
+            selectedIndex: PetSize.values.indexOf(activeSize),
+            onChanged: (i) {
+              ref
+                  .read(packagesControllerProvider.notifier)
+                  .selectSize(PetSize.values[i]);
+              if (_promoCtrl.text.trim().isNotEmpty) {
+                _applyPromo(selectedPackage.priceForSize(PetSize.values[i]));
+              }
+            },
+          ),
+          const SizedBox(height: AppSpacing.md),
+          for (var i = 0; i < packages.length; i++) ...[
             AppCard(
-              variant: i == _serviceIndex
+              variant: i == safePkgIdx
                   ? AppCardVariant.elevated
                   : AppCardVariant.outlined,
               onTap: () => setState(() {
-                _serviceIndex = i;
+                _packageIndex = i;
                 if (_promoCtrl.text.trim().isNotEmpty) {
-                  _applyPromo(services[i].startingPrice);
+                  _applyPromo(packages[i].priceForSize(activeSize));
                 }
               }),
               child: Row(
                 children: [
                   Icon(
-                    services[i].icon,
-                    color: i == _serviceIndex
+                    packages[i].icon,
+                    color: i == safePkgIdx
                         ? colors.accent
                         : colors.textSecondary,
                   ),
@@ -145,29 +190,32 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          services[i].label,
+                          packages[i].name,
                           style: context.textTheme.titleSmall,
                         ),
                         Text(
-                          services[i].subtitle,
+                          '${packages[i].durationMinutes} min · ${packages[i].tagline}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: context.textTheme.bodySmall,
                         ),
                       ],
                     ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
                   Text(
-                    '${AppConstants.currencySymbol}${services[i].startingPrice.toInt()}',
+                    '${AppConstants.currencySymbol}${packages[i].priceForSize(activeSize).toInt()}',
                     style: context.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Icon(
-                    i == _serviceIndex
+                    i == safePkgIdx
                         ? Icons.radio_button_checked_rounded
                         : Icons.radio_button_off_rounded,
                     color:
-                        i == _serviceIndex ? colors.accent : colors.textMuted,
+                        i == safePkgIdx ? colors.accent : colors.textMuted,
                     size: 20,
                   ),
                 ],
@@ -253,7 +301,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  '${selectedPet.name} · ${selectedService.label}\n${_dates[_dateIndex]} at ${_slots[_slotIndex]}',
+                  '${selectedPet.name} · ${selectedPackage.name} (${activeSize.label})\n${_dates[_dateIndex]} at ${_slots[_slotIndex]} · ${selectedPackage.durationMinutes} min',
                   style: context.textTheme.bodySmall?.copyWith(
                     color: AppColors.cream.withValues(alpha: 0.78),
                   ),
@@ -283,14 +331,22 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                   isFullWidth: true,
                   size: AppButtonSize.large,
                   onPressed: () {
+                    final mappedCategory = GroomingCategory(
+                      id: selectedPackage.id,
+                      label: selectedPackage.name,
+                      subtitle: selectedPackage.tagline,
+                      startingPrice: basePrice,
+                      icon: selectedPackage.icon,
+                    );
                     final created =
                         ref.read(homeControllerProvider.notifier).addBooking(
                               pet: selectedPet,
-                              service: selectedService,
+                              service: mappedCategory,
                               studioName: 'PawSpa Atelier · Indiranagar',
                               dateLabel: _dates[_dateIndex],
                               timeSlot: _slots[_slotIndex],
                               finalPrice: total,
+                              durationMinutes: selectedPackage.durationMinutes,
                             );
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(

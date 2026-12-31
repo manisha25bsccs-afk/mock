@@ -9,6 +9,8 @@ import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/onboarding/screens/register_screen.dart';
 import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
+import '../../features/packages/screens/package_detail_screen.dart';
+import '../../features/packages/screens/packages_screen.dart';
 import '../../features/pets/screens/my_pets_screen.dart';
 import '../../features/pets/screens/pet_detail_screen.dart';
 import '../../features/pets/screens/pet_form_screen.dart';
@@ -44,6 +46,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/design-system',
         builder: (context, state) => const DesignSystemScreen(),
+      ),
+      GoRoute(
+        path: '/packages',
+        builder: (context, state) => const PackagesScreen(),
+      ),
+      GoRoute(
+        path: '/packages/:id',
+        builder: (context, state) => PackageDetailScreen(
+          packageId: state.pathParameters['id']!,
+        ),
       ),
       GoRoute(
         path: '/pets/new',
@@ -93,7 +105,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/schedule',
-                builder: (context, state) => const ScheduleScreen(),
+                builder: (context, state) => ScheduleScreen(
+                  initialPackageId: state.uri.queryParameters['packageId'],
+                ),
               ),
             ],
           ),

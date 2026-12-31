@@ -257,9 +257,11 @@ class HomeScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.xxl),
 
-          const SectionHeader(
+          SectionHeader(
             title: 'Grooming Categories',
             subtitle: 'Filter upcoming visits & browse packages',
+            actionLabel: 'All Packages',
+            onActionTap: () => context.push('/packages'),
           ),
           const SizedBox(height: AppSpacing.md),
           GroomingCategoryStrip(
