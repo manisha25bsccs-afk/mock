@@ -240,20 +240,27 @@ class _BookingRowCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: AppButton(
-                    label: 'View Details',
+                    label: 'Track',
+                    leadingIcon: Icons.location_on_outlined,
+                    size: AppButtonSize.small,
+                    onPressed: () => context.push('/bookings/${booking.id}/track'),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: AppButton(
+                    label: 'Details',
                     variant: AppButtonVariant.outlined,
                     size: AppButtonSize.small,
                     onPressed: onTap,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: AppButton(
-                    label: 'Cancel',
-                    variant: AppButtonVariant.ghost,
-                    size: AppButtonSize.small,
-                    onPressed: onQuickCancel,
-                  ),
+                AppButton(
+                  label: 'Cancel',
+                  variant: AppButtonVariant.ghost,
+                  size: AppButtonSize.small,
+                  onPressed: onQuickCancel,
                 ),
               ],
             ),

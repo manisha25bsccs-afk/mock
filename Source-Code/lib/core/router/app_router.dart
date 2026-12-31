@@ -20,6 +20,7 @@ import '../../features/pets/screens/pet_detail_screen.dart';
 import '../../features/pets/screens/pet_form_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
+import '../../features/tracking/screens/arrival_tracking_screen.dart';
 import 'main_shell_scaffold.dart';
 
 /// Root GoRouter configuration connecting auth flow and 5-tab shell routes.
@@ -80,6 +81,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/bookings/:id',
         builder: (context, state) => BookingDetailScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/bookings/:id/track',
+        builder: (context, state) => ArrivalTrackingScreen(
           bookingId: state.pathParameters['id']!,
         ),
       ),

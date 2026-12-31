@@ -163,6 +163,14 @@ class BookingConfirmationScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.xxl),
 
               AppButton(
+                label: 'Track Arrival (Simulated)',
+                leadingIcon: Icons.location_on_outlined,
+                isFullWidth: true,
+                size: AppButtonSize.large,
+                onPressed: () => context.push('/bookings/${booking.id}/track'),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
                 label: 'View Booking Details',
                 variant: AppButtonVariant.outlined,
                 isFullWidth: true,

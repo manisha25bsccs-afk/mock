@@ -153,6 +153,13 @@ class BookingDetailScreen extends ConsumerWidget {
             // Actions
             if (booking.status == BookingStatus.upcoming) ...[
               AppButton(
+                label: 'Track Arrival (Simulated)',
+                leadingIcon: Icons.location_on_outlined,
+                isFullWidth: true,
+                onPressed: () => context.push('/bookings/${booking.id}/track'),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
                 label: 'Reschedule Appointment',
                 leadingIcon: Icons.edit_calendar_rounded,
                 variant: AppButtonVariant.outlined,
