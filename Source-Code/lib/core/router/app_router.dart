@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../widgets/widgets.dart';
 
 import '../../features/booking/screens/booking_confirmation_screen.dart';
 import '../../features/booking/screens/booking_detail_screen.dart';
@@ -37,6 +40,18 @@ import 'main_shell_scaffold.dart';
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/splash',
+    errorBuilder: (context, state) => ResponsiveFrame(
+      child: Scaffold(
+        appBar: const AppTopBar(title: 'Page Not Found'),
+        body: EmptyStateView(
+          icon: Icons.explore_off_outlined,
+          title: 'We couldn’t find that page',
+          message: 'Route "${state.uri}" is unavailable. Return home to continue.',
+          actionLabel: 'Go to Home',
+          onActionTap: () => context.go('/home'),
+        ),
+      ),
+    ),
     routes: [
       GoRoute(
         path: '/splash',

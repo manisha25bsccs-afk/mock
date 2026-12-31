@@ -13,6 +13,7 @@ import '../../home/controllers/home_controller.dart';
 import '../../notifications/controllers/notifications_controller.dart';
 import '../../packages/controllers/packages_controller.dart';
 import '../../pets/widgets/pet_avatar.dart';
+import '../../profile/controllers/addresses_controller.dart';
 
 /// Complete validated GroomGo appointment booking flow:
 /// select pet, package, date, time slot, service address, special instructions,
@@ -94,10 +95,20 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   }
 
   void _useSavedAddress() {
+    final saved = ref.read(addressesProvider.notifier).defaultAddress;
+    if (saved == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No saved addresses yet. Add one in Profile.'),
+        ),
+      );
+      context.push('/profile/addresses');
+      return;
+    }
     setState(() {
-      _addressCtrl.text = 'Flat 402, Palm Grove Residency, 12th Main';
-      _landmarkCtrl.text = 'Near Indiranagar Metro';
-      _pincodeCtrl.text = '560038';
+      _addressCtrl.text = saved.street;
+      _landmarkCtrl.text = saved.landmark;
+      _pincodeCtrl.text = saved.pincode;
     });
     if (_autovalidateMode != AutovalidateMode.disabled) {
       _formKey.currentState?.validate();
