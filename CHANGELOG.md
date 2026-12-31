@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ee69260] - 2026-12-31 15:24:48 IST
+
+- **Progression**: `b214ea7` --> `5f2f26d` --> `ee69260`
+- **Old Commit Hash**: `b214ea7` (changelog commit: `5f2f26d`)
+- **New Commit Hash**: `ee69260`
+- **Timestamp (IST)**: `2026-12-31 15:24:48 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Built GroomGo Profile & Settings hub with EditProfileScreen (/profile/edit), AddressesScreen (/profile/addresses), HelpScreen (/profile/help), AboutScreen (/profile/about), and Light/Dark/System theme switching.
+Added SavedAddress model, AddressesController persisted via SharedPreferences, and OnboardingController.updateProfile for local profile updates.
+Upgraded ProfileScreen with links to account preferences, notifications, GroomGo features, FAQs, version/licenses info, and verified with zero analyzer issues and 44/44 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file is 2026-12-31__15-07-36.log (543 bytes, last written 15:16:29 IST), updated during this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [b214ea7] - 2026-12-31 15:16:08 IST
 
 - **Progression**: `1db23b1` --> `c09138e` --> `b214ea7`
