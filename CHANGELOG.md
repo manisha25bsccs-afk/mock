@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1db23b1] - 2026-12-31 15:11:46 IST
+
+- **Progression**: `638322f` --> `10109b8` --> `1db23b1`
+- **Old Commit Hash**: `638322f` (changelog commit: `10109b8`)
+- **New Commit Hash**: `1db23b1`
+- **Timestamp (IST)**: `2026-12-31 15:11:46 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented GroomGo Recurring Schedules (/recurring) with breed-based grooming recommendations (BreedRecommendationsData for 10 dog/cat breeds + species fallback), GroomingFrequency cadence options, RecurringSchedule model, and RecurringSchedulesController with SharedPreferences persistence.
+Built RecurringSchedulesScreen featuring a Next Reminder hero banner, Breed Recommendations carousel with Apply Plan, Saved Schedules cards (active/paused, reminder switch, countdown, Next Cycle, Book Now, edit/delete), and a full Create/Edit modal sheet with DatePicker and lead-time reminders.
+Connected /recurring from ProfileScreen and ScheduleScreen, and verified with zero analyzer issues and 40/40 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file is 2026-12-31__15-07-36.log (520 bytes, last written 15:11:18 IST), following 2026-12-31__14-24-56.log (192 bytes).
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [638322f] - 2026-12-31 14:59:52 IST
 
 - **Progression**: `9f54d21` --> `c0741bf` --> `638322f`
