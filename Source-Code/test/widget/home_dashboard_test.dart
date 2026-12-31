@@ -77,6 +77,13 @@ void main() {
 
   testWidgets('Adding a pet via bottom sheet appends it to My Pets',
       (tester) async {
+    tester.view.physicalSize = const Size(430, 932);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -90,9 +97,10 @@ void main() {
     final listScroll = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(
       find.text('+ Add'),
-      250,
+      200,
       scrollable: listScroll,
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('+ Add'));
     await tester.pumpAndSettle();
 

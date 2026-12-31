@@ -12,7 +12,6 @@ class HomeState extends Equatable {
     this.selectedCategoryId = 'all',
     this.location = 'Indiranagar, Bengaluru',
     this.activePromoIndex = 0,
-    this.activeTabIndex = 0,
   });
 
   final List<Pet> pets;
@@ -20,7 +19,6 @@ class HomeState extends Equatable {
   final String selectedCategoryId;
   final String location;
   final int activePromoIndex;
-  final int activeTabIndex;
 
   List<PetBooking> get upcomingBookings {
     return bookings.where((b) {
@@ -30,8 +28,11 @@ class HomeState extends Equatable {
     }).toList();
   }
 
+  List<PetBooking> bookingsByStatus(BookingStatus status) =>
+      bookings.where((b) => b.status == status).toList();
+
   List<PetBooking> get allUpcomingBookings =>
-      bookings.where((b) => b.status == BookingStatus.upcoming).toList();
+      bookingsByStatus(BookingStatus.upcoming);
 
   HomeState copyWith({
     List<Pet>? pets,
@@ -39,7 +40,6 @@ class HomeState extends Equatable {
     String? selectedCategoryId,
     String? location,
     int? activePromoIndex,
-    int? activeTabIndex,
   }) {
     return HomeState(
       pets: pets ?? this.pets,
@@ -47,7 +47,6 @@ class HomeState extends Equatable {
       selectedCategoryId: selectedCategoryId ?? this.selectedCategoryId,
       location: location ?? this.location,
       activePromoIndex: activePromoIndex ?? this.activePromoIndex,
-      activeTabIndex: activeTabIndex ?? this.activeTabIndex,
     );
   }
 
@@ -58,7 +57,6 @@ class HomeState extends Equatable {
         selectedCategoryId,
         location,
         activePromoIndex,
-        activeTabIndex,
       ];
 }
 
@@ -70,6 +68,8 @@ class HomeController extends Notifier<HomeState> {
     0xFF8C4A32,
     0xFF6B4E71,
   ];
+
+  int _nextBookingSeq = 5001;
 
   @override
   HomeState build() {
@@ -87,10 +87,6 @@ class HomeController extends Notifier<HomeState> {
     state = state.copyWith(activePromoIndex: index);
   }
 
-  void setTabIndex(int index) {
-    state = state.copyWith(activeTabIndex: index);
-  }
-
   void addPet({
     required String name,
     required PetSpecies species,
@@ -100,7 +96,7 @@ class HomeController extends Notifier<HomeState> {
   }) {
     final nextColor = _petColors[state.pets.length % _petColors.length];
     final newPet = Pet(
-      id: 'pet-${state.pets.length + 1}',
+      id: 'pet-${DateTime.now().microsecondsSinceEpoch}',
       name: name.trim(),
       species: species,
       breed: breed.trim(),
@@ -112,14 +108,62 @@ class HomeController extends Notifier<HomeState> {
     state = state.copyWith(pets: [...state.pets, newPet]);
   }
 
+  void removePet(String petId) {
+    state = state.copyWith(
+      pets: state.pets.where((p) => p.id != petId).toList(),
+    );
+  }
+
+  PetBooking addBooking({
+    required Pet pet,
+    required GroomingCategory service,
+    required String studioName,
+    required String dateLabel,
+    required String timeSlot,
+    required double finalPrice,
+    int durationMinutes = 60,
+  }) {
+    final code = 'GG-${_nextBookingSeq++}';
+    final booking = PetBooking(
+      id: 'bk-${DateTime.now().microsecondsSinceEpoch}',
+      bookingCode: code,
+      petName: pet.name,
+      petSpecies: pet.species,
+      serviceName: service.label,
+      categoryId: service.id,
+      studioName: studioName,
+      dateLabel: dateLabel,
+      timeSlot: timeSlot,
+      durationMinutes: durationMinutes,
+      price: finalPrice,
+      status: BookingStatus.upcoming,
+    );
+    state = state.copyWith(bookings: [booking, ...state.bookings]);
+    return booking;
+  }
+
   void cancelBooking(String bookingId) {
-    final updated = state.bookings.map((b) {
-      if (b.id == bookingId) {
-        return b.copyWith(status: BookingStatus.cancelled);
-      }
-      return b;
-    }).toList();
-    state = state.copyWith(bookings: updated);
+    state = state.copyWith(
+      bookings: state.bookings
+          .map(
+            (b) => b.id == bookingId
+                ? b.copyWith(status: BookingStatus.cancelled)
+                : b,
+          )
+          .toList(),
+    );
+  }
+
+  void completeBooking(String bookingId) {
+    state = state.copyWith(
+      bookings: state.bookings
+          .map(
+            (b) => b.id == bookingId
+                ? b.copyWith(status: BookingStatus.completed)
+                : b,
+          )
+          .toList(),
+    );
   }
 }
 

@@ -97,7 +97,7 @@ void main() {
 
     await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
-    expect(selectedNav, 2);
+    expect(selectedNav, 1);
 
     expect(find.text('Open now'), findsOneWidget);
     expect(find.text('4.8'), findsOneWidget);

@@ -139,5 +139,19 @@ abstract final class MockHomeData {
       price: 749,
       status: BookingStatus.upcoming,
     ),
+    PetBooking(
+      id: 'bk-3',
+      bookingCode: 'GG-4712',
+      petName: 'Rocky',
+      petSpecies: PetSpecies.dog,
+      serviceName: 'Warm Oatmeal Bath & Brush',
+      categoryId: 'bath',
+      studioName: 'PawSpa Atelier · Indiranagar',
+      dateLabel: 'Dec 22, 2026',
+      timeSlot: '11:30 AM',
+      durationMinutes: 50,
+      price: 599,
+      status: BookingStatus.completed,
+    ),
   ];
 }
