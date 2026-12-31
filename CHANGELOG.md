@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5abd863] - 2026-12-31 15:34:54 IST
+
+- **Progression**: `56618ba` --> `537f15f` --> `5abd863`
+- **Old Commit Hash**: `56618ba` (changelog commit: `537f15f`)
+- **New Commit Hash**: `5abd863`
+- **Timestamp (IST)**: `2026-12-31 15:34:54 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Completed GroomGo UI polish by adding accessible ErrorStateView, AppLoadingIndicator, AppSkeletonCard, and FadeSlideIn primitives in app_states.dart and enhancing EmptyStateView semantics.
+Wrapped PromoCarousel in FadeSlideIn on HomeScreen and fixed a 5.7px narrow-viewport (360x800) overflow in PromoCarousel with Flexible and ellipsis handling.
+Added ui_polish_test.dart covering the new states and narrow dark-mode layout; verified with zero analyzer issues and 47/47 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__15-07-36.log (543 bytes, last written 15:16:29 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [56618ba] - 2026-12-31 15:30:38 IST
 
 - **Progression**: `8b73c8a` --> `4b1dc43` --> `56618ba`
