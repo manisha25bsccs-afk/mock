@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [65e7d0a] - 2026-12-31 13:11:48 IST
+
+- **Progression**: `bb27b6d` --> `7a24dd1` --> `65e7d0a`
+- **Old Commit Hash**: `bb27b6d` (changelog commit: `7a24dd1`)
+- **New Commit Hash**: `65e7d0a`
+- **Timestamp (IST)**: `2026-12-31 13:11:48 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented the complete validated 6-step appointment booking flow in ScheduleScreen: select pet (with PetAvatar chips), package & size tier, date & time slot, service address (Home Service / In-Studio with Use Saved quick-fill), special instructions with suggestion chips, and promo code (PAW20/GROOM10/SPA150).
+Added Form validation for required address (>=10 chars), 6-digit pincode, date/slot selection, and instructions limit (<=300 chars), plus a Booking Confirmed summary dialog with booking code.
+Extended PetBooking, HomeController.addBooking, and BookingsScreen detail sheet to store and display address, size, mode, and instructions; verified with zero analyzer issues and 26/26 passing tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__13-05-11.log (1 byte, last written 13:05:11 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [bb27b6d] - 2026-12-31 13:06:19 IST
 
 - **Progression**: `d4f359d` --> `e5dc02a` --> `bb27b6d`
