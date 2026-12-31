@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b214ea7] - 2026-12-31 15:16:08 IST
+
+- **Progression**: `1db23b1` --> `c09138e` --> `b214ea7`
+- **Old Commit Hash**: `1db23b1` (changelog commit: `c09138e`)
+- **New Commit Hash**: `b214ea7`
+- **Timestamp (IST)**: `2026-12-31 15:16:08 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented GroomGo Local Notifications (/notifications) for upcoming grooming appointments, booking confirmations, and recurring schedules with AppNotification and NotificationPreferences models plus NotificationsController persisted via SharedPreferences.
+Built NotificationsScreen featuring category filter chips (All/Appointments/Confirmations/Recurring), unread indicators, swipe-to-dismiss, Mark all read, and a Notification Preferences sheet with toggles, quiet hours, and test reminder triggers.
+Connected live unread Badge on HomeScreen, Notifications row on ProfileScreen, automatic booking confirmation/reminder triggers in ScheduleScreen, recurring reminder sync in RecurringSchedulesScreen, and verified with zero analyzer issues and 42/42 passing tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file is 2026-12-31__15-07-36.log (538 bytes, last written 15:15:33 IST), updated during this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [1db23b1] - 2026-12-31 15:11:46 IST
 
 - **Progression**: `638322f` --> `10109b8` --> `1db23b1`
