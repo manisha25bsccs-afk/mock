@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d4f359d] - 2026-12-31 13:00:39 IST
+
+- **Progression**: `69ae1a9` --> `e6c32ea` --> `d4f359d`
+- **Old Commit Hash**: `69ae1a9` (changelog commit: `e6c32ea`)
+- **New Commit Hash**: `d4f359d`
+- **Timestamp (IST)**: `2026-12-31 13:00:39 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Built the detailed Pet Profile screen (PetDetailScreen at /pets/:id) featuring hero banner, quick metrics strip, editable grooming preferences, warning-flagged allergies, special instructions editor, upcoming visits, grooming history timeline, and Log Visit sheet.
+Extended Pet with GroomingHistoryEntry, groomingPreferences, allergies, specialInstructions, and JSON serialization; seeded realistic records for Milo, Luna, and Rocky and added HomeController CRUD methods persisted via SharedPreferences.
+Connected pet card taps on HomeScreen and MyPetsScreen directly to /pets/:id and verified with zero analyzer issues and 22/22 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__12-12-31.log (11 bytes, last written 12:12:34 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [69ae1a9] - 2026-12-31 12:50:27 IST
 
 - **Progression**: `ec54da1` --> `1a88abc` --> `69ae1a9`
