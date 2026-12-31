@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ec54da1] - 2026-12-31 12:40:51 IST
+
+- **Progression**: `1a57412` --> `470b56d` --> `ec54da1`
+- **Old Commit Hash**: `1a57412` (changelog commit: `470b56d`)
+- **New Commit Hash**: `ec54da1`
+- **Timestamp (IST)**: `2026-12-31 12:40:51 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Implemented persistent 5-tab bottom navigation using GoRouter StatefulShellRoute.indexedStack and MainShellScaffold for Home (/home), Bookings (/bookings), My Pets (/pets), Schedule (/schedule), and Profile (/profile).
+Added BookingsScreen (Upcoming/Completed/Cancelled tabs), MyPetsScreen (add/inspect/remove/book), ScheduleScreen (pet, package, date/slot, promo code PAW20/GROOM10/SPA150, live confirm), and ProfileScreen (stats, Dark Mode switch, links).
+Connected HomeDashboard quick actions and links directly to shell routes; verified with zero analyzer issues and 15/15 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__12-12-31.log (11 bytes, last written 12:12:34 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [1a57412] - 2026-12-31 12:34:27 IST
 
 - **Progression**: `c449cfd` --> `a19796a` --> `1a57412`
