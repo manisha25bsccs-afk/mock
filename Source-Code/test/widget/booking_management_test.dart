@@ -64,7 +64,17 @@ void main() {
     await tester.pumpAndSettle();
 
     // Status updates live to CANCELLED with reason shown
+    await tester.scrollUntilVisible(
+      find.text('CANCELLED'),
+      -300,
+      scrollable: listScroll,
+    );
     expect(find.text('CANCELLED'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Booking Cancelled'),
+      250,
+      scrollable: listScroll,
+    );
     expect(find.text('Booking Cancelled'), findsOneWidget);
     expect(find.text('Pet unwell'), findsAtLeastNWidgets(1));
 

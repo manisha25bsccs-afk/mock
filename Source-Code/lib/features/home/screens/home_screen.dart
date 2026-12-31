@@ -147,9 +147,9 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () => context.go('/pets'),
               ),
               QuickActionItem(
-                label: 'Bookings',
-                icon: Icons.calendar_month_rounded,
-                onTap: () => context.go('/bookings'),
+                label: 'Photos',
+                icon: Icons.photo_library_outlined,
+                onTap: () => context.push('/photos'),
               ),
             ],
           ),

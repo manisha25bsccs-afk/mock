@@ -18,6 +18,9 @@ import '../../features/packages/screens/packages_screen.dart';
 import '../../features/pets/screens/my_pets_screen.dart';
 import '../../features/pets/screens/pet_detail_screen.dart';
 import '../../features/pets/screens/pet_form_screen.dart';
+import '../../features/photos/screens/photo_comparison_screen.dart';
+import '../../features/photos/screens/photos_gallery_screen.dart';
+import '../../features/photos/screens/upload_photo_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
 import '../../features/tracking/screens/arrival_tracking_screen.dart';
@@ -60,6 +63,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/groomers/:id',
         builder: (context, state) => GroomerDetailScreen(
           groomerId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/photos',
+        builder: (context, state) => PhotosGalleryScreen(
+          initialPetId: state.uri.queryParameters['petId'],
+        ),
+      ),
+      GoRoute(
+        path: '/photos/upload',
+        builder: (context, state) => UploadPhotoScreen(
+          initialPetId: state.uri.queryParameters['petId'],
+          initialBookingId: state.uri.queryParameters['bookingId'],
+        ),
+      ),
+      GoRoute(
+        path: '/photos/:id',
+        builder: (context, state) => PhotoComparisonScreen(
+          photoSetId: state.pathParameters['id']!,
         ),
       ),
       GoRoute(

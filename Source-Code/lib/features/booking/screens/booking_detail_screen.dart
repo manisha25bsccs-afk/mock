@@ -8,6 +8,8 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../models/grooming_models.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../photos/controllers/grooming_photos_controller.dart';
+import '../../photos/widgets/before_after_slider.dart';
 import '../widgets/booking_status_widgets.dart';
 
 /// Full booking detail page showing status timeline, complete receipt,
@@ -147,6 +149,54 @@ class BookingDetailScreen extends ConsumerWidget {
                     ),
                 ],
               ),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
+            SectionHeader(
+              title: 'Before & After Photos',
+              subtitle: 'Transformations linked to ${booking.bookingCode}',
+              actionLabel: '+ Upload',
+              onActionTap: () =>
+                  context.push('/photos/upload?bookingId=${booking.id}'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Builder(
+              builder: (context) {
+                final linkedPhotos = ref
+                    .watch(groomingPhotosProvider)
+                    .where((p) => p.bookingId == booking.id)
+                    .toList();
+                if (linkedPhotos.isEmpty) {
+                  return AppCard(
+                    variant: AppCardVariant.muted,
+                    onTap: () => context
+                        .push('/photos/upload?bookingId=${booking.id}'),
+                    child: Row(
+                      children: [
+                        Icon(Icons.add_a_photo_outlined, color: colors.accent),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Text(
+                            'Tap to upload before & after photos for this visit.',
+                            style: context.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final item in linkedPhotos) ...[
+                      PhotoSetCard(
+                        photoSet: item,
+                        onTap: () => context.push('/photos/${item.id}'),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                  ],
+                );
+              },
             ),
             const SizedBox(height: AppSpacing.xxl),
 

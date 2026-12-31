@@ -9,6 +9,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../../models/grooming_models.dart';
 import '../../../models/pet.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../photos/controllers/grooming_photos_controller.dart';
+import '../../photos/widgets/before_after_slider.dart';
 import '../widgets/pet_avatar.dart';
 
 /// Detailed pet profile showing preferences, allergies, special instructions,
@@ -457,6 +459,54 @@ class PetDetailScreen extends ConsumerWidget {
             ],
 
             // Grooming History
+            SectionHeader(
+              title: 'Before & After Photos',
+              subtitle: 'Linked transformations for ${pet.name}',
+              actionLabel: '+ Upload',
+              onActionTap: () =>
+                  context.push('/photos/upload?petId=${pet.id}'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Builder(
+              builder: (context) {
+                final petPhotos = ref
+                    .watch(groomingPhotosProvider)
+                    .where((p) => p.petId == pet.id)
+                    .toList();
+                if (petPhotos.isEmpty) {
+                  return AppCard(
+                    variant: AppCardVariant.muted,
+                    child: Row(
+                      children: [
+                        Icon(Icons.photo_library_outlined,
+                            color: colors.accent),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Text(
+                            'No before & after photos uploaded for ${pet.name} yet.',
+                            style: context.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return Column(
+                  children: [
+                    for (var i = 0; i < petPhotos.length; i++) ...[
+                      PhotoSetCard(
+                        photoSet: petPhotos[i],
+                        onTap: () => context.push('/photos/${petPhotos[i].id}'),
+                      ),
+                      if (i < petPhotos.length - 1)
+                        const SizedBox(height: AppSpacing.md),
+                    ],
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
             SectionHeader(
               title: 'Grooming History',
               subtitle: '${pet.groomingHistory.length} past sessions',
