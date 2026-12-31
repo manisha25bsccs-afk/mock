@@ -17,6 +17,40 @@ abstract final class MockHomeData {
       nextDueLabel: 'Bath due in 3 days',
       accentColorHex: 0xFFC28E36,
       notes: 'Loves warm water and gentle ear cleaning.',
+      groomingPreferences: [
+        'Feather trim',
+        'Lukewarm bath',
+        'De-shedding brush',
+        'Paw balm finish',
+      ],
+      allergies: [
+        'Heavy fragrance shampoo',
+        'Sulfates',
+      ],
+      specialInstructions:
+          'Slightly shy around high-velocity dryers — start on low heat and give a quick treat break before nail trimming.',
+      groomingHistory: [
+        GroomingHistoryEntry(
+          id: 'gh-1',
+          dateLabel: 'Dec 10, 2026',
+          serviceName: 'Signature Full Groom',
+          studioName: 'PawSpa Atelier · Indiranagar',
+          stylistName: 'Rhea Nair',
+          price: 1299,
+          rating: 5.0,
+          notes: 'Double-coat blowout completed cleanly; zero matting.',
+        ),
+        GroomingHistoryEntry(
+          id: 'gh-2',
+          dateLabel: 'Nov 14, 2026',
+          serviceName: 'Bath & Brush',
+          studioName: 'PawSpa Atelier · Indiranagar',
+          stylistName: 'Karan Verma',
+          price: 599,
+          rating: 4.8,
+          notes: 'Used mild aloe wash and trimmed paw pad fur.',
+        ),
+      ],
     ),
     Pet(
       id: 'pet-2',
@@ -29,6 +63,29 @@ abstract final class MockHomeData {
       nextDueLabel: 'Coat trim next week',
       accentColorHex: 0xFF2B5B84,
       notes: 'Sensitive skin — use hypoallergenic oatmeal shampoo.',
+      groomingPreferences: [
+        'Sanitary trim',
+        'Quiet room',
+        'Wide-tooth detangle',
+      ],
+      allergies: [
+        'Tea tree oil',
+        'Citrus scents',
+      ],
+      specialInstructions:
+          'Keep carrier nearby during sessions. Avoid spraying mist near face; gently wipe around eyes with damp cotton pad.',
+      groomingHistory: [
+        GroomingHistoryEntry(
+          id: 'gh-3',
+          dateLabel: 'Dec 02, 2026',
+          serviceName: 'Cat Coat Brush & Nail Trim',
+          studioName: 'Velvet Paws · Koramangala',
+          stylistName: 'Meera Iyer',
+          price: 749,
+          rating: 5.0,
+          notes: 'Relaxed throughout; removed light tangles behind ears.',
+        ),
+      ],
     ),
     Pet(
       id: 'pet-3',
@@ -41,6 +98,26 @@ abstract final class MockHomeData {
       nextDueLabel: 'All caught up',
       accentColorHex: 0xFF1E7E5A,
       notes: 'Short coat; prefers quiet drying.',
+      groomingPreferences: [
+        'Ear cleaning',
+        'Short coat polish',
+        'Nail buffing',
+      ],
+      allergies: [],
+      specialInstructions:
+          'Very food-motivated and loves belly rubs. Check ears carefully after bath to keep them completely dry.',
+      groomingHistory: [
+        GroomingHistoryEntry(
+          id: 'gh-4',
+          dateLabel: 'Dec 22, 2026',
+          serviceName: 'Warm Oatmeal Bath & Brush',
+          studioName: 'PawSpa Atelier · Indiranagar',
+          stylistName: 'Karan Verma',
+          price: 599,
+          rating: 4.9,
+          notes: 'Fresh coat and smooth rounded nails.',
+        ),
+      ],
     ),
   ];
 

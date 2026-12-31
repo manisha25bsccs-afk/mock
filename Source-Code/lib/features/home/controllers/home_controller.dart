@@ -150,6 +150,76 @@ class HomeController extends Notifier<HomeState> {
     _persistPets(updated);
   }
 
+  void addGroomingPreference(String petId, String preference) {
+    final clean = preference.trim();
+    if (clean.isEmpty) return;
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    final exists = pet.groomingPreferences
+        .any((item) => item.toLowerCase() == clean.toLowerCase());
+    if (exists) return;
+    updatePet(
+      pet.copyWith(
+        groomingPreferences: [...pet.groomingPreferences, clean],
+      ),
+    );
+  }
+
+  void removeGroomingPreference(String petId, String preference) {
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    updatePet(
+      pet.copyWith(
+        groomingPreferences: pet.groomingPreferences
+            .where((item) => item != preference)
+            .toList(),
+      ),
+    );
+  }
+
+  void addAllergy(String petId, String allergy) {
+    final clean = allergy.trim();
+    if (clean.isEmpty) return;
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    final exists =
+        pet.allergies.any((item) => item.toLowerCase() == clean.toLowerCase());
+    if (exists) return;
+    updatePet(
+      pet.copyWith(
+        allergies: [...pet.allergies, clean],
+      ),
+    );
+  }
+
+  void removeAllergy(String petId, String allergy) {
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    updatePet(
+      pet.copyWith(
+        allergies: pet.allergies.where((item) => item != allergy).toList(),
+      ),
+    );
+  }
+
+  void updateSpecialInstructions(String petId, String instructions) {
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    updatePet(
+      pet.copyWith(specialInstructions: instructions.trim()),
+    );
+  }
+
+  void addGroomingHistoryEntry(String petId, GroomingHistoryEntry entry) {
+    final pet = state.petById(petId);
+    if (pet == null) return;
+    updatePet(
+      pet.copyWith(
+        groomingHistory: [entry, ...pet.groomingHistory],
+      ),
+    );
+  }
+
   void removePet(String petId) {
     final updated = state.pets.where((p) => p.id != petId).toList();
     state = state.copyWith(pets: updated);

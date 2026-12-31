@@ -10,6 +10,7 @@ import '../../features/onboarding/screens/register_screen.dart';
 import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
 import '../../features/pets/screens/my_pets_screen.dart';
+import '../../features/pets/screens/pet_detail_screen.dart';
 import '../../features/pets/screens/pet_form_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
@@ -47,6 +48,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/pets/new',
         builder: (context, state) => const PetFormScreen(),
+      ),
+      GoRoute(
+        path: '/pets/:id',
+        builder: (context, state) => PetDetailScreen(
+          petId: state.pathParameters['id']!,
+        ),
       ),
       GoRoute(
         path: '/pets/:id/edit',

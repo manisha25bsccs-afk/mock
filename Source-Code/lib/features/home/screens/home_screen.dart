@@ -246,7 +246,7 @@ class HomeScreen extends ConsumerWidget {
                   for (final pet in homeState.pets) ...[
                     PetCard(
                       pet: pet,
-                      onTap: () => context.go('/pets'),
+                      onTap: () => context.push('/pets/${pet.id}'),
                     ),
                     const SizedBox(width: AppSpacing.md),
                   ],

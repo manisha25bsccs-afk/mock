@@ -7,6 +7,67 @@ enum PetSpecies { dog, cat }
 
 enum PetGender { male, female, unknown }
 
+/// A completed grooming session entry attached to a pet's detailed profile.
+class GroomingHistoryEntry extends Equatable {
+  const GroomingHistoryEntry({
+    required this.id,
+    required this.dateLabel,
+    required this.serviceName,
+    required this.studioName,
+    required this.stylistName,
+    required this.price,
+    this.rating = 5.0,
+    this.notes = '',
+  });
+
+  final String id;
+  final String dateLabel;
+  final String serviceName;
+  final String studioName;
+  final String stylistName;
+  final double price;
+  final double rating;
+  final String notes;
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'dateLabel': dateLabel,
+      'serviceName': serviceName,
+      'studioName': studioName,
+      'stylistName': stylistName,
+      'price': price,
+      'rating': rating,
+      'notes': notes,
+    };
+  }
+
+  factory GroomingHistoryEntry.fromJson(Map<String, dynamic> json) {
+    return GroomingHistoryEntry(
+      id: json['id'] as String? ?? '',
+      dateLabel: json['dateLabel'] as String? ?? '',
+      serviceName: json['serviceName'] as String? ?? 'Grooming Session',
+      studioName: json['studioName'] as String? ?? 'PawSpa Atelier',
+      stylistName: json['stylistName'] as String? ?? 'GroomGo Specialist',
+      price: (json['price'] as num?)?.toDouble() ?? 0,
+      rating: (json['rating'] as num?)?.toDouble() ?? 5.0,
+      notes: json['notes'] as String? ?? '',
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        id,
+        dateLabel,
+        serviceName,
+        studioName,
+        stylistName,
+        price,
+        rating,
+        notes,
+      ];
+}
+
 /// Immutable profile model for a customer's pet with full serialization support.
 class Pet extends Equatable {
   const Pet({
@@ -21,6 +82,10 @@ class Pet extends Equatable {
     required this.accentColorHex,
     this.photoBase64,
     this.notes = '',
+    this.groomingPreferences = const [],
+    this.allergies = const [],
+    this.specialInstructions = '',
+    this.groomingHistory = const [],
   });
 
   final String id;
@@ -34,6 +99,10 @@ class Pet extends Equatable {
   final int accentColorHex;
   final String? photoBase64;
   final String notes;
+  final List<String> groomingPreferences;
+  final List<String> allergies;
+  final String specialInstructions;
+  final List<GroomingHistoryEntry> groomingHistory;
 
   String get initials {
     final trimmed = name.trim();
@@ -47,6 +116,10 @@ class Pet extends Equatable {
         PetGender.female => 'Female',
         PetGender.unknown => 'Other',
       };
+
+  /// Returns dedicated special instructions, falling back to general notes.
+  String get effectiveInstructions =>
+      specialInstructions.trim().isNotEmpty ? specialInstructions : notes;
 
   Uint8List? get photoBytes {
     if (photoBase64 == null || photoBase64!.isEmpty) return null;
@@ -70,6 +143,10 @@ class Pet extends Equatable {
     String? photoBase64,
     bool clearPhoto = false,
     String? notes,
+    List<String>? groomingPreferences,
+    List<String>? allergies,
+    String? specialInstructions,
+    List<GroomingHistoryEntry>? groomingHistory,
   }) {
     return Pet(
       id: id ?? this.id,
@@ -83,6 +160,10 @@ class Pet extends Equatable {
       accentColorHex: accentColorHex ?? this.accentColorHex,
       photoBase64: clearPhoto ? null : (photoBase64 ?? this.photoBase64),
       notes: notes ?? this.notes,
+      groomingPreferences: groomingPreferences ?? this.groomingPreferences,
+      allergies: allergies ?? this.allergies,
+      specialInstructions: specialInstructions ?? this.specialInstructions,
+      groomingHistory: groomingHistory ?? this.groomingHistory,
     );
   }
 
@@ -99,10 +180,18 @@ class Pet extends Equatable {
       'accentColorHex': accentColorHex,
       'photoBase64': photoBase64,
       'notes': notes,
+      'groomingPreferences': groomingPreferences,
+      'allergies': allergies,
+      'specialInstructions': specialInstructions,
+      'groomingHistory': groomingHistory.map((e) => e.toJson()).toList(),
     };
   }
 
   factory Pet.fromJson(Map<String, dynamic> json) {
+    final rawPrefs = json['groomingPreferences'];
+    final rawAllergies = json['allergies'];
+    final rawHistory = json['groomingHistory'];
+
     return Pet(
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
@@ -121,6 +210,19 @@ class Pet extends Equatable {
       accentColorHex: (json['accentColorHex'] as num?)?.toInt() ?? 0xFFC28E36,
       photoBase64: json['photoBase64'] as String?,
       notes: json['notes'] as String? ?? '',
+      groomingPreferences: rawPrefs is List
+          ? rawPrefs.whereType<String>().toList()
+          : const [],
+      allergies: rawAllergies is List
+          ? rawAllergies.whereType<String>().toList()
+          : const [],
+      specialInstructions: json['specialInstructions'] as String? ?? '',
+      groomingHistory: rawHistory is List
+          ? rawHistory
+              .whereType<Map<String, dynamic>>()
+              .map(GroomingHistoryEntry.fromJson)
+              .toList()
+          : const [],
     );
   }
 
@@ -137,5 +239,9 @@ class Pet extends Equatable {
         accentColorHex,
         photoBase64,
         notes,
+        groomingPreferences,
+        allergies,
+        specialInstructions,
+        groomingHistory,
       ];
 }
