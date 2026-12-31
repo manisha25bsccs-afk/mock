@@ -10,6 +10,7 @@ import '../../features/onboarding/screens/register_screen.dart';
 import '../../features/onboarding/screens/splash_screen.dart';
 import '../../features/onboarding/screens/welcome_screen.dart';
 import '../../features/pets/screens/my_pets_screen.dart';
+import '../../features/pets/screens/pet_form_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/schedule/screens/schedule_screen.dart';
 import 'main_shell_scaffold.dart';
@@ -42,6 +43,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/design-system',
         builder: (context, state) => const DesignSystemScreen(),
+      ),
+      GoRoute(
+        path: '/pets/new',
+        builder: (context, state) => const PetFormScreen(),
+      ),
+      GoRoute(
+        path: '/pets/:id/edit',
+        builder: (context, state) => PetFormScreen(
+          petId: state.pathParameters['id'],
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

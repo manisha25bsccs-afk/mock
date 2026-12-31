@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../models/pet.dart';
+import '../../pets/widgets/pet_avatar.dart';
 
 /// Tactile pet profile card displayed inside the My Pets carousel.
 class PetCard extends StatelessWidget {
@@ -19,7 +20,6 @@ class PetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.groomColors;
-    final accent = Color(pet.accentColorHex);
     final isCaughtUp = pet.nextDueLabel.toLowerCase().contains('caught up');
 
     return SizedBox(
@@ -33,24 +33,7 @@ class PetCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(AppRadii.md),
-                    border: Border.all(color: accent.withValues(alpha: 0.35)),
-                  ),
-                  child: Center(
-                    child: Text(
-                      pet.initials,
-                      style: context.textTheme.titleMedium?.copyWith(
-                        color: accent,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
+                PetAvatar.fromPet(pet, size: 44),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -81,7 +64,7 @@ class PetCard extends StatelessWidget {
               runSpacing: AppSpacing.xs,
               children: [
                 StatusPill(
-                  label: pet.speciesLabel,
+                  label: '${pet.speciesLabel} · ${pet.genderLabel}',
                   tone: StatusTone.neutral,
                   icon: Icons.pets_rounded,
                 ),

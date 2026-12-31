@@ -13,8 +13,10 @@ abstract final class MockHomeData {
       breed: 'Golden Retriever',
       ageLabel: '2 yrs',
       weightKg: 26.5,
+      gender: PetGender.male,
       nextDueLabel: 'Bath due in 3 days',
       accentColorHex: 0xFFC28E36,
+      notes: 'Loves warm water and gentle ear cleaning.',
     ),
     Pet(
       id: 'pet-2',
@@ -23,8 +25,10 @@ abstract final class MockHomeData {
       breed: 'Persian Cat',
       ageLabel: '1.5 yrs',
       weightKg: 4.2,
+      gender: PetGender.female,
       nextDueLabel: 'Coat trim next week',
       accentColorHex: 0xFF2B5B84,
+      notes: 'Sensitive skin — use hypoallergenic oatmeal shampoo.',
     ),
     Pet(
       id: 'pet-3',
@@ -33,8 +37,10 @@ abstract final class MockHomeData {
       breed: 'Beagle',
       ageLabel: '3 yrs',
       weightKg: 11.8,
+      gender: PetGender.male,
       nextDueLabel: 'All caught up',
       accentColorHex: 0xFF1E7E5A,
+      notes: 'Short coat; prefers quiet drying.',
     ),
   ];
 

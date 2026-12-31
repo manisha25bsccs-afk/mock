@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/mock_home_data.dart';
+import '../../../data/pet_breeds.dart';
 import '../../../models/grooming_models.dart';
 import '../../../models/pet.dart';
 
@@ -19,6 +23,13 @@ class HomeState extends Equatable {
   final String selectedCategoryId;
   final String location;
   final int activePromoIndex;
+
+  Pet? petById(String id) {
+    for (final pet in pets) {
+      if (pet.id == id) return pet;
+    }
+    return null;
+  }
 
   List<PetBooking> get upcomingBookings {
     return bookings.where((b) {
@@ -61,14 +72,7 @@ class HomeState extends Equatable {
 }
 
 class HomeController extends Notifier<HomeState> {
-  static const _petColors = [
-    0xFFC28E36,
-    0xFF2B5B84,
-    0xFF1E7E5A,
-    0xFF8C4A32,
-    0xFF6B4E71,
-  ];
-
+  static const _petsStorageKey = 'groomgo_pets_v1';
   int _nextBookingSeq = 5001;
 
   @override
@@ -79,6 +83,25 @@ class HomeController extends Notifier<HomeState> {
     );
   }
 
+  /// Loads persisted pets if available, keeping seeded pets on first run.
+  Future<void> hydratePets() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_petsStorageKey);
+      if (raw == null || raw.isEmpty) return;
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        final loaded = decoded
+            .whereType<Map<String, dynamic>>()
+            .map(Pet.fromJson)
+            .toList();
+        state = state.copyWith(pets: loaded);
+      }
+    } catch (_) {
+      // Fall back to in-memory seeded pets in test/restricted environments.
+    }
+  }
+
   void selectCategory(String categoryId) {
     state = state.copyWith(selectedCategoryId: categoryId);
   }
@@ -87,14 +110,19 @@ class HomeController extends Notifier<HomeState> {
     state = state.copyWith(activePromoIndex: index);
   }
 
-  void addPet({
+  Pet addPet({
     required String name,
     required PetSpecies species,
     required String breed,
     required String ageLabel,
     required double weightKg,
+    PetGender gender = PetGender.male,
+    int? accentColorHex,
+    String? photoBase64,
+    String notes = '',
   }) {
-    final nextColor = _petColors[state.pets.length % _petColors.length];
+    final nextColor = accentColorHex ??
+        PetCatalog.accentColors[state.pets.length % PetCatalog.accentColors.length];
     final newPet = Pet(
       id: 'pet-${DateTime.now().microsecondsSinceEpoch}',
       name: name.trim(),
@@ -102,16 +130,40 @@ class HomeController extends Notifier<HomeState> {
       breed: breed.trim(),
       ageLabel: ageLabel.trim(),
       weightKg: weightKg,
+      gender: gender,
       nextDueLabel: 'Ready for first groom',
       accentColorHex: nextColor,
+      photoBase64: photoBase64,
+      notes: notes.trim(),
     );
-    state = state.copyWith(pets: [...state.pets, newPet]);
+    final updated = [...state.pets, newPet];
+    state = state.copyWith(pets: updated);
+    _persistPets(updated);
+    return newPet;
+  }
+
+  void updatePet(Pet updatedPet) {
+    final updated = state.pets
+        .map((p) => p.id == updatedPet.id ? updatedPet : p)
+        .toList();
+    state = state.copyWith(pets: updated);
+    _persistPets(updated);
   }
 
   void removePet(String petId) {
-    state = state.copyWith(
-      pets: state.pets.where((p) => p.id != petId).toList(),
-    );
+    final updated = state.pets.where((p) => p.id != petId).toList();
+    state = state.copyWith(pets: updated);
+    _persistPets(updated);
+  }
+
+  Future<void> _persistPets(List<Pet> pets) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final encoded = jsonEncode(pets.map((p) => p.toJson()).toList());
+      await prefs.setString(_petsStorageKey, encoded);
+    } catch (_) {
+      // Ignore storage failures in test/restricted environments.
+    }
   }
 
   PetBooking addBooking({
