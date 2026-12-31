@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1a57412] - 2026-12-31 12:34:27 IST
+
+- **Progression**: `c449cfd` --> `a19796a` --> `1a57412`
+- **Old Commit Hash**: `c449cfd` (changelog commit: `a19796a`)
+- **New Commit Hash**: `1a57412`
+- **Timestamp (IST)**: `2026-12-31 12:34:27 IST`
+- **Commit Message**: `commit this prompt`
+
+### Progression Summary
+Built the GroomGo Home Dashboard (aligned to pet grooming) with personalized welcome header, promo carousel (PAW20/GROOM10/SPA150), quick actions grid, My Pets carousel with Add Pet sheet, grooming categories, and upcoming bookings.
+Added Pet, GroomingCategory, PromoOffer, and PetBooking models, seeded mock data, and Riverpod HomeController with live category filtering, pet creation, and booking cancellation.
+Fixed StatusPill text overflow and Add Pet bottom-sheet controller disposal; verified with zero analyzer issues and 14/14 passing unit and widget tests.
+
+### Keylogger Report
+Checked local keylogger logs in Common-Tamplate-v1/setup/keylogger/Windows/logs/ (no root setup/keylogger/ copy exists).
+Latest file remains 2026-12-31__12-12-31.log (11 bytes, last written 12:12:34 IST), with no newer log file recorded for this session.
+Session log contents were not embedded in this changelog for privacy; all *.log and *.exe files remain excluded by the root .gitignore.
+
+---
+
 ## [c449cfd] - 2026-12-31 12:29:36 IST
 
 - **Progression**: `f210994` --> `2e5faa6` --> `c449cfd`
