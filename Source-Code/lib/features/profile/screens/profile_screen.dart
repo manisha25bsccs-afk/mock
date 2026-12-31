@@ -7,6 +7,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../notifications/controllers/notifications_controller.dart';
 import '../../onboarding/controllers/onboarding_controller.dart';
 
 /// Profile & settings tab connected to app theme, onboarding, and shell routes.
@@ -18,6 +19,7 @@ class ProfileScreen extends ConsumerWidget {
     final authState = ref.watch(onboardingControllerProvider);
     final homeState = ref.watch(homeControllerProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final unreadCount = ref.watch(notificationsProvider).unreadCount;
     final user = authState.user;
     final colors = context.groomColors;
 
@@ -122,6 +124,21 @@ class ProfileScreen extends ConsumerWidget {
                   subtitle: const Text('Meet our sample specialists'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push('/groomers'),
+                ),
+                Divider(height: 1, color: colors.border),
+                ListTile(
+                  leading: Icon(
+                    Icons.notifications_none_rounded,
+                    color: colors.accent,
+                  ),
+                  title: const Text('Notifications'),
+                  subtitle: Text(
+                    unreadCount == 0
+                        ? 'All caught up'
+                        : '$unreadCount unread alerts',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/notifications'),
                 ),
                 Divider(height: 1, color: colors.border),
                 ListTile(

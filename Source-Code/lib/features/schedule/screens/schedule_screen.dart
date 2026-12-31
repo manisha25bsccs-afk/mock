@@ -10,6 +10,7 @@ import '../../../models/grooming_models.dart';
 import '../../../models/grooming_package.dart';
 import '../../../models/pet.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../notifications/controllers/notifications_controller.dart';
 import '../../packages/controllers/packages_controller.dart';
 import '../../pets/widgets/pet_avatar.dart';
 
@@ -198,6 +199,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           specialInstructions: _instructionsCtrl.text.trim(),
           promoCode: _appliedPromoCode,
         );
+
+    final notifier = ref.read(notificationsProvider.notifier);
+    notifier.notifyBookingConfirmed(created);
+    notifier.scheduleAppointmentReminder(created);
 
     _addressCtrl.clear();
     _landmarkCtrl.clear();

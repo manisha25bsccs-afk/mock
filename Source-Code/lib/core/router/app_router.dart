@@ -9,6 +9,7 @@ import '../../features/groomers/screens/groomer_detail_screen.dart';
 import '../../features/groomers/screens/groomers_screen.dart';
 import '../../features/history/screens/grooming_history_screen.dart';
 import '../../features/home/screens/home_screen.dart';
+import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/onboarding/screens/login_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
 import '../../features/onboarding/screens/register_screen.dart';
@@ -97,6 +98,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => RecurringSchedulesScreen(
           initialPetId: state.uri.queryParameters['petId'],
         ),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const NotificationsScreen(),
       ),
       GoRoute(
         path: '/packages',

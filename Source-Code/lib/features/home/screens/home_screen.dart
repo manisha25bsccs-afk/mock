@@ -11,6 +11,7 @@ import '../../../data/mock_groomers_data.dart';
 import '../../../data/mock_home_data.dart';
 import '../../../models/grooming_models.dart';
 import '../../groomers/widgets/groomer_card.dart';
+import '../../notifications/controllers/notifications_controller.dart';
 import '../../onboarding/controllers/onboarding_controller.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/category_strip.dart';
@@ -62,6 +63,7 @@ class HomeScreen extends ConsumerWidget {
     final isDark = context.theme.brightness == Brightness.dark;
     final colors = context.groomColors;
     final upcoming = homeState.upcomingBookings;
+    final unreadCount = ref.watch(notificationsProvider).unreadCount;
 
     return Scaffold(
       appBar: AppTopBar(
@@ -70,16 +72,12 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: 'Notifications',
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'Milo has a grooming appointment tomorrow at 10:30 AM.',
-                  ),
-                ),
-              );
-            },
+            icon: Badge(
+              isLabelVisible: unreadCount > 0,
+              label: Text('$unreadCount'),
+              child: const Icon(Icons.notifications_none_rounded),
+            ),
+            onPressed: () => context.push('/notifications'),
           ),
           IconButton(
             tooltip: isDark ? 'Switch to light theme' : 'Switch to dark theme',

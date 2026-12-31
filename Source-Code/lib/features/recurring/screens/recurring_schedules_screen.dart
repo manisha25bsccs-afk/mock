@@ -11,6 +11,7 @@ import '../../../models/grooming_package.dart';
 import '../../../models/pet.dart';
 import '../../../models/recurring_schedule.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../notifications/controllers/notifications_controller.dart';
 import '../../packages/controllers/packages_controller.dart';
 import '../../pets/widgets/pet_avatar.dart';
 import '../controllers/recurring_schedules_controller.dart';
@@ -50,7 +51,7 @@ class RecurringSchedulesScreen extends ConsumerWidget {
         onSave: (draft) {
           final notifier = ref.read(recurringSchedulesProvider.notifier);
           if (existing != null) {
-            notifier.updateSchedule(existing.copyWith(
+            final updated = existing.copyWith(
               petId: draft.petId,
               petName: draft.petName,
               packageId: draft.packageId,
@@ -61,12 +62,16 @@ class RecurringSchedulesScreen extends ConsumerWidget {
               nextAppointmentDate: draft.nextAppointmentDate,
               reminderEnabled: draft.reminderEnabled,
               reminderDaysBefore: draft.reminderDaysBefore,
-            ));
+            );
+            notifier.updateSchedule(updated);
+            ref
+                .read(notificationsProvider.notifier)
+                .syncRecurringReminder(updated);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Updated plan for ${draft.petName}.')),
             );
           } else {
-            notifier.addSchedule(
+            final created = notifier.addSchedule(
               petId: draft.petId,
               petName: draft.petName,
               packageId: draft.packageId,
@@ -78,6 +83,9 @@ class RecurringSchedulesScreen extends ConsumerWidget {
               reminderEnabled: draft.reminderEnabled,
               reminderDaysBefore: draft.reminderDaysBefore,
             );
+            ref
+                .read(notificationsProvider.notifier)
+                .syncRecurringReminder(created);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('Recurring plan saved for ${draft.petName}!'),
