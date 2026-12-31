@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_provider.dart';
@@ -51,82 +50,6 @@ class HomeScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Promo code ${promo.code} copied!')),
     );
-  }
-
-  Future<void> _showBookingDetails(
-    BuildContext context,
-    WidgetRef ref,
-    PetBooking booking,
-  ) async {
-    final cancel = await showModalBottomSheet<bool>(
-      context: context,
-      builder: (sheetCtx) => Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          AppSpacing.xs,
-          AppSpacing.xl,
-          AppSpacing.xxl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const StatusPill(label: 'UPCOMING', tone: StatusTone.info),
-                const Spacer(),
-                Text(
-                  booking.bookingCode,
-                  style: context.textTheme.labelMedium,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(booking.serviceName, style: context.textTheme.headlineSmall),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'For ${booking.petName} · ${booking.studioName}',
-              style: context.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            AppCard(
-              variant: AppCardVariant.muted,
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${booking.dateLabel} · ${booking.timeSlot}',
-                      style: context.textTheme.titleSmall,
-                    ),
-                  ),
-                  Text(
-                    '${AppConstants.currencySymbol}${booking.price.toInt()}',
-                    style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            AppButton(
-              label: 'Cancel Appointment',
-              variant: AppButtonVariant.destructive,
-              isFullWidth: true,
-              onPressed: () => Navigator.of(sheetCtx).pop(true),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    if (cancel == true && context.mounted) {
-      ref.read(homeControllerProvider.notifier).cancelBooking(booking.id);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Cancelled ${booking.bookingCode}.')),
-      );
-    }
   }
 
   @override
@@ -298,7 +221,7 @@ class HomeScreen extends ConsumerWidget {
             for (var i = 0; i < upcoming.length; i++) ...[
               UpcomingBookingCard(
                 booking: upcoming[i],
-                onTap: () => _showBookingDetails(context, ref, upcoming[i]),
+                onTap: () => context.push('/bookings/${upcoming[i].id}'),
               ),
               if (i < upcoming.length - 1) const SizedBox(height: AppSpacing.md),
             ],

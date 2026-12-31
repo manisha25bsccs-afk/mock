@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:groom_go/core/theme/app_theme.dart';
+import 'package:groom_go/features/booking/screens/booking_confirmation_screen.dart';
+import 'package:groom_go/features/booking/screens/booking_detail_screen.dart';
 import 'package:groom_go/features/booking/screens/bookings_screen.dart';
 import 'package:groom_go/features/schedule/screens/schedule_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +14,18 @@ GoRouter _buildRouter() {
     initialLocation: '/schedule',
     routes: [
       GoRoute(path: '/schedule', builder: (_, _) => const ScheduleScreen()),
+      GoRoute(
+        path: '/bookings/:id/confirmation',
+        builder: (_, state) => BookingConfirmationScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/bookings/:id',
+        builder: (_, state) => BookingDetailScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
       GoRoute(path: '/bookings', builder: (_, _) => const BookingsScreen()),
     ],
   );

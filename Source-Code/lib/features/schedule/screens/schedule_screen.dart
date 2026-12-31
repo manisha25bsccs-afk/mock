@@ -199,82 +199,6 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           promoCode: _appliedPromoCode,
         );
 
-    final goToBookings = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogCtx) => AlertDialog(
-        title: Row(
-          children: [
-            Icon(
-              Icons.check_circle_rounded,
-              color: context.groomColors.success,
-              size: 26,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            const Expanded(child: Text('Booking Confirmed')),
-          ],
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              StatusPill(
-                label: 'Code: ${created.bookingCode}',
-                tone: StatusTone.accent,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              _ConfirmLine(label: 'Pet', value: created.petName),
-              _ConfirmLine(
-                label: 'Package',
-                value: '${created.serviceName} (${created.petSizeLabel})',
-              ),
-              _ConfirmLine(
-                label: 'When',
-                value: '${created.dateLabel} at ${created.timeSlot}',
-              ),
-              _ConfirmLine(label: 'Mode', value: created.serviceMode),
-              _ConfirmLine(label: 'Address', value: created.displayAddress),
-              if (created.specialInstructions.isNotEmpty)
-                _ConfirmLine(
-                  label: 'Instructions',
-                  value: created.specialInstructions,
-                ),
-              const Divider(height: AppSpacing.xl),
-              Row(
-                children: [
-                  const Text(
-                    'Total Payable',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '${AppConstants.currencySymbol}${created.price.toStringAsFixed(0)}',
-                    style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: context.groomColors.accent,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogCtx).pop(false),
-            child: const Text('Book Another'),
-          ),
-          AppButton(
-            label: 'View Bookings',
-            size: AppButtonSize.small,
-            onPressed: () => Navigator.of(dialogCtx).pop(true),
-          ),
-        ],
-      ),
-    );
-
-    if (!mounted) return;
     _addressCtrl.clear();
     _landmarkCtrl.clear();
     _pincodeCtrl.clear();
@@ -287,9 +211,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       _autovalidateMode = AutovalidateMode.disabled;
     });
 
-    if (goToBookings == true) {
-      context.go('/bookings');
-    }
+    context.push('/bookings/${created.id}/confirmation');
   }
 
   @override
@@ -722,43 +644,6 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
             const SizedBox(height: AppSpacing.xl),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ConfirmLine extends StatelessWidget {
-  const _ConfirmLine({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.xs + 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 86,
-            child: Text(
-              label,
-              style: context.textTheme.labelMedium?.copyWith(
-                color: context.groomColors.textMuted,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: context.textTheme.bodySmall?.copyWith(
-                color: context.colorScheme.onSurface,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

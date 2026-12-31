@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:groom_go/core/theme/app_theme.dart';
+import 'package:groom_go/features/booking/screens/booking_confirmation_screen.dart';
+import 'package:groom_go/features/booking/screens/booking_detail_screen.dart';
 import 'package:groom_go/features/booking/screens/bookings_screen.dart';
 import 'package:groom_go/features/home/screens/home_screen.dart';
 import 'package:groom_go/features/pets/screens/my_pets_screen.dart';
@@ -14,6 +16,18 @@ GoRouter _buildTestRouter() {
   return GoRouter(
     initialLocation: '/home',
     routes: [
+      GoRoute(
+        path: '/bookings/:id/confirmation',
+        builder: (_, state) => BookingConfirmationScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/bookings/:id',
+        builder: (_, state) => BookingDetailScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
             MainShellScaffold(navigationShell: shell),
@@ -133,7 +147,13 @@ void main() {
     await tester.tap(confirmBtn);
     await tester.pumpAndSettle();
     expect(find.text('Booking Confirmed'), findsOneWidget);
-    await tester.tap(find.text('View Bookings'));
+    final viewBookingsBtn = find.text('View Bookings');
+    await tester.scrollUntilVisible(
+      viewBookingsBtn,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(viewBookingsBtn);
     await tester.pumpAndSettle();
     expect(find.text('3 upcoming'), findsOneWidget);
 

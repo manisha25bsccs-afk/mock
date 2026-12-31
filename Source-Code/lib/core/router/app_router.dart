@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/booking/screens/booking_confirmation_screen.dart';
+import '../../features/booking/screens/booking_detail_screen.dart';
 import '../../features/booking/screens/bookings_screen.dart';
 import '../../features/design_system/screens/design_system_screen.dart';
 import '../../features/home/screens/home_screen.dart';
@@ -55,6 +57,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/packages/:id',
         builder: (context, state) => PackageDetailScreen(
           packageId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/bookings/:id/confirmation',
+        builder: (context, state) => BookingConfirmationScreen(
+          bookingId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '/bookings/:id',
+        builder: (context, state) => BookingDetailScreen(
+          bookingId: state.pathParameters['id']!,
         ),
       ),
       GoRoute(

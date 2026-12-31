@@ -8,8 +8,10 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../models/grooming_models.dart';
 import '../../home/controllers/home_controller.dart';
+import '../widgets/booking_status_widgets.dart';
 
-/// Bookings management tab with Upcoming, Completed, and Cancelled views.
+/// Booking management & history tab with live search, status tabs, quick
+/// cancellation with reason dialog, and navigation to full booking details.
 class BookingsScreen extends ConsumerStatefulWidget {
   const BookingsScreen({super.key});
 
@@ -19,6 +21,7 @@ class BookingsScreen extends ConsumerStatefulWidget {
 
 class _BookingsScreenState extends ConsumerState<BookingsScreen> {
   int _selectedSegment = 0;
+  String _searchQuery = '';
 
   BookingStatus get _activeStatus => switch (_selectedSegment) {
         0 => BookingStatus.upcoming,
@@ -26,125 +29,27 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
         _ => BookingStatus.cancelled,
       };
 
-  Future<void> _showBookingActions(PetBooking booking) async {
-    final action = await showModalBottomSheet<String>(
-      context: context,
-      builder: (sheetCtx) => Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          AppSpacing.xs,
-          AppSpacing.xl,
-          AppSpacing.xxl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                _StatusBadge(status: booking.status),
-                const Spacer(),
-                Text(
-                  booking.bookingCode,
-                  style: context.textTheme.labelMedium,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(booking.serviceName, style: context.textTheme.headlineSmall),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'For ${booking.petName} (${booking.petSizeLabel}) · ${booking.serviceMode}',
-              style: context.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              booking.displayAddress,
-              style: context.textTheme.bodySmall,
-            ),
-            if (booking.specialInstructions.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.sm + 2),
-                decoration: BoxDecoration(
-                  color: context.groomColors.accentTint,
-                  borderRadius: AppRadii.button,
-                ),
-                child: Text(
-                  'Instructions: ${booking.specialInstructions}',
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: context.colorScheme.onSurface,
-                  ),
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
-            AppCard(
-              variant: AppCardVariant.muted,
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${booking.dateLabel} · ${booking.timeSlot}',
-                      style: context.textTheme.titleSmall,
-                    ),
-                  ),
-                  Text(
-                    '${AppConstants.currencySymbol}${booking.price.toInt()}',
-                    style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            if (booking.status == BookingStatus.upcoming) ...[
-              AppButton(
-                label: 'Mark Completed',
-                variant: AppButtonVariant.brass,
-                isFullWidth: true,
-                onPressed: () => Navigator.of(sheetCtx).pop('complete'),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                label: 'Cancel Appointment',
-                variant: AppButtonVariant.destructive,
-                isFullWidth: true,
-                onPressed: () => Navigator.of(sheetCtx).pop('cancel'),
-              ),
-            ] else
-              AppButton(
-                label: 'Book Again',
-                isFullWidth: true,
-                onPressed: () => Navigator.of(sheetCtx).pop('rebook'),
-              ),
-          ],
-        ),
-      ),
+  Future<void> _handleQuickCancel(PetBooking booking) async {
+    final reason = await showCancelBookingDialog(context, booking: booking);
+    if (reason == null || !mounted) return;
+    ref
+        .read(homeControllerProvider.notifier)
+        .cancelBooking(booking.id, reason: reason);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Cancelled ${booking.bookingCode}.')),
     );
-
-    if (!mounted || action == null) return;
-    if (action == 'cancel') {
-      ref.read(homeControllerProvider.notifier).cancelBooking(booking.id);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Cancelled ${booking.bookingCode}.')),
-      );
-    } else if (action == 'complete') {
-      ref.read(homeControllerProvider.notifier).completeBooking(booking.id);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Marked ${booking.bookingCode} completed.')),
-      );
-    } else if (action == 'rebook') {
-      context.go('/schedule');
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     final homeState = ref.watch(homeControllerProvider);
-    final items = homeState.bookingsByStatus(_activeStatus);
+    final query = _searchQuery.trim().toLowerCase();
+    final items = homeState.bookingsByStatus(_activeStatus).where((b) {
+      if (query.isEmpty) return true;
+      return b.bookingCode.toLowerCase().contains(query) ||
+          b.petName.toLowerCase().contains(query) ||
+          b.serviceName.toLowerCase().contains(query);
+    }).toList();
 
     return Scaffold(
       appBar: AppTopBar(
@@ -168,10 +73,19 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
               AppSpacing.pagePadding,
               AppSpacing.sm,
             ),
-            child: AppSegmentedTabs(
-              labels: const ['Upcoming', 'Completed', 'Cancelled'],
-              selectedIndex: _selectedSegment,
-              onChanged: (i) => setState(() => _selectedSegment = i),
+            child: Column(
+              children: [
+                AppSearchBar(
+                  hint: 'Search by code, pet or service...',
+                  onChanged: (value) => setState(() => _searchQuery = value),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                AppSegmentedTabs(
+                  labels: const ['Upcoming', 'Completed', 'Cancelled'],
+                  selectedIndex: _selectedSegment,
+                  onChanged: (i) => setState(() => _selectedSegment = i),
+                ),
+              ],
             ),
           ),
           Expanded(
@@ -182,16 +96,27 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                       BookingStatus.completed => Icons.history_rounded,
                       BookingStatus.cancelled => Icons.event_busy_rounded,
                     },
-                    title: switch (_activeStatus) {
-                      BookingStatus.upcoming => 'No upcoming bookings',
-                      BookingStatus.completed => 'No completed visits yet',
-                      BookingStatus.cancelled => 'No cancelled bookings',
+                    title: query.isNotEmpty
+                        ? 'No matching bookings'
+                        : switch (_activeStatus) {
+                            BookingStatus.upcoming => 'No upcoming bookings',
+                            BookingStatus.completed => 'No completed visits yet',
+                            BookingStatus.cancelled => 'No cancelled bookings',
+                          },
+                    message: query.isNotEmpty
+                        ? 'Try another booking code, pet name, or service.'
+                        : _activeStatus == BookingStatus.upcoming
+                            ? 'Book a bath, trim, or spa session for your pet.'
+                            : 'Appointments with this status will show up here.',
+                    actionLabel:
+                        query.isNotEmpty ? 'Clear Search' : 'Schedule now',
+                    onActionTap: () {
+                      if (query.isNotEmpty) {
+                        setState(() => _searchQuery = '');
+                      } else {
+                        context.go('/schedule');
+                      }
                     },
-                    message: _activeStatus == BookingStatus.upcoming
-                        ? 'Book a bath, trim, or spa session for your pet.'
-                        : 'Appointments with this status will show up here.',
-                    actionLabel: 'Schedule now',
-                    onActionTap: () => context.go('/schedule'),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.all(AppSpacing.pagePadding),
@@ -202,7 +127,10 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                       final booking = items[index];
                       return _BookingRowCard(
                         booking: booking,
-                        onTap: () => _showBookingActions(booking),
+                        onTap: () => context.push('/bookings/${booking.id}'),
+                        onQuickCancel: booking.status == BookingStatus.upcoming
+                            ? () => _handleQuickCancel(booking)
+                            : null,
                       );
                     },
                   ),
@@ -214,10 +142,15 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
 }
 
 class _BookingRowCard extends StatelessWidget {
-  const _BookingRowCard({required this.booking, required this.onTap});
+  const _BookingRowCard({
+    required this.booking,
+    required this.onTap,
+    this.onQuickCancel,
+  });
 
   final PetBooking booking;
   final VoidCallback onTap;
+  final VoidCallback? onQuickCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +163,7 @@ class _BookingRowCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              _StatusBadge(status: booking.status),
+              BookingStatusBadge(status: booking.status),
               const SizedBox(width: AppSpacing.sm),
               Text(
                 booking.bookingCode,
@@ -254,12 +187,23 @@ class _BookingRowCard extends StatelessWidget {
             'For ${booking.petName} · ${booking.studioName}',
             style: context.textTheme.bodySmall,
           ),
+          if (booking.status == BookingStatus.cancelled &&
+              booking.cancellationReason.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs + 2),
+            Text(
+              'Reason: ${booking.cancellationReason}',
+              style: context.textTheme.labelSmall?.copyWith(
+                color: colors.error,
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           Divider(height: 1, color: colors.border),
           const SizedBox(height: AppSpacing.md),
           Wrap(
             spacing: AppSpacing.lg,
             runSpacing: AppSpacing.xs,
+            alignment: WrapAlignment.spaceBetween,
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -290,35 +234,32 @@ class _BookingRowCard extends StatelessWidget {
               ),
             ],
           ),
+          if (onQuickCancel != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Expanded(
+                  child: AppButton(
+                    label: 'View Details',
+                    variant: AppButtonVariant.outlined,
+                    size: AppButtonSize.small,
+                    onPressed: onTap,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: AppButton(
+                    label: 'Cancel',
+                    variant: AppButtonVariant.ghost,
+                    size: AppButtonSize.small,
+                    onPressed: onQuickCancel,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
-  }
-}
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
-
-  final BookingStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    return switch (status) {
-      BookingStatus.upcoming => const StatusPill(
-          label: 'UPCOMING',
-          tone: StatusTone.info,
-          icon: Icons.event_available_rounded,
-        ),
-      BookingStatus.completed => const StatusPill(
-          label: 'COMPLETED',
-          tone: StatusTone.success,
-          icon: Icons.check_circle_outline_rounded,
-        ),
-      BookingStatus.cancelled => const StatusPill(
-          label: 'CANCELLED',
-          tone: StatusTone.error,
-          icon: Icons.cancel_outlined,
-        ),
-    };
   }
 }

@@ -31,6 +31,13 @@ class HomeState extends Equatable {
     return null;
   }
 
+  PetBooking? bookingById(String id) {
+    for (final booking in bookings) {
+      if (booking.id == id) return booking;
+    }
+    return null;
+  }
+
   List<PetBooking> get upcomingBookings {
     return bookings.where((b) {
       if (b.status != BookingStatus.upcoming) return false;
@@ -276,12 +283,33 @@ class HomeController extends Notifier<HomeState> {
     return booking;
   }
 
-  void cancelBooking(String bookingId) {
+  void cancelBooking(String bookingId, {String reason = ''}) {
     state = state.copyWith(
       bookings: state.bookings
           .map(
             (b) => b.id == bookingId
-                ? b.copyWith(status: BookingStatus.cancelled)
+                ? b.copyWith(
+                    status: BookingStatus.cancelled,
+                    cancellationReason: reason.trim().isEmpty
+                        ? 'Cancelled by customer'
+                        : reason.trim(),
+                  )
+                : b,
+          )
+          .toList(),
+    );
+  }
+
+  void rescheduleBooking(
+    String bookingId, {
+    required String dateLabel,
+    required String timeSlot,
+  }) {
+    state = state.copyWith(
+      bookings: state.bookings
+          .map(
+            (b) => b.id == bookingId
+                ? b.copyWith(dateLabel: dateLabel, timeSlot: timeSlot)
                 : b,
           )
           .toList(),

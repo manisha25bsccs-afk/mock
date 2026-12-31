@@ -3,7 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'pet.dart';
 
-enum BookingStatus { upcoming, completed, cancelled }
+enum BookingStatus {
+  upcoming('Upcoming'),
+  completed('Completed'),
+  cancelled('Cancelled');
+
+  const BookingStatus(this.label);
+  final String label;
+}
 
 /// Grooming service category displayed on the Home Dashboard.
 class GroomingCategory extends Equatable {
@@ -68,6 +75,8 @@ class PetBooking extends Equatable {
     this.pincode = '',
     this.specialInstructions = '',
     this.promoCode,
+    this.cancellationReason = '',
+    this.createdAtLabel = 'Dec 31, 2026',
   });
 
   final String id;
@@ -88,6 +97,8 @@ class PetBooking extends Equatable {
   final String pincode;
   final String specialInstructions;
   final String? promoCode;
+  final String cancellationReason;
+  final String createdAtLabel;
 
   String get displayAddress => serviceAddress.trim().isNotEmpty
       ? (pincode.trim().isNotEmpty
@@ -95,7 +106,12 @@ class PetBooking extends Equatable {
           : serviceAddress.trim())
       : studioName;
 
-  PetBooking copyWith({BookingStatus? status}) {
+  PetBooking copyWith({
+    BookingStatus? status,
+    String? dateLabel,
+    String? timeSlot,
+    String? cancellationReason,
+  }) {
     return PetBooking(
       id: id,
       bookingCode: bookingCode,
@@ -104,8 +120,8 @@ class PetBooking extends Equatable {
       serviceName: serviceName,
       categoryId: categoryId,
       studioName: studioName,
-      dateLabel: dateLabel,
-      timeSlot: timeSlot,
+      dateLabel: dateLabel ?? this.dateLabel,
+      timeSlot: timeSlot ?? this.timeSlot,
       durationMinutes: durationMinutes,
       price: price,
       status: status ?? this.status,
@@ -115,6 +131,8 @@ class PetBooking extends Equatable {
       pincode: pincode,
       specialInstructions: specialInstructions,
       promoCode: promoCode,
+      cancellationReason: cancellationReason ?? this.cancellationReason,
+      createdAtLabel: createdAtLabel,
     );
   }
 
@@ -138,5 +156,7 @@ class PetBooking extends Equatable {
         pincode,
         specialInstructions,
         promoCode,
+        cancellationReason,
+        createdAtLabel,
       ];
 }
