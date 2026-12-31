@@ -1,0 +1,17 @@
+# Build output & Flutter caches
+**/.dart_tool/
+**/build/
+**/.idea/
+**/*.iml
+**/android/.gradle/
+**/android/local.properties
+**/.flutter-plugins-dependencies
+*.cache.dill*
+
+# Keylogger binaries, build artifacts & local session logs
+*.log
+*.exe
+**/keylogger/Windows/*.obj
+**/keylogger/Windows/*.pdb
+**/keylogger/Windows/*.exe
+**/keylogger/Windows/logs/*.log
