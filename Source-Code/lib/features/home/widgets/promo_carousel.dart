@@ -44,15 +44,22 @@ class PromoCarousel extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          StatusPill(
-                            label: promo.badge,
-                            tone: StatusTone.accent,
+                          const Flexible(
+                            child: StatusPill(
+                              label: 'OFFER',
+                              tone: StatusTone.accent,
+                            ),
                           ),
                           const Spacer(),
-                          Text(
-                            promo.validUntil,
-                            style: context.textTheme.labelSmall?.copyWith(
-                              color: AppColors.cream.withValues(alpha: 0.72),
+                          Flexible(
+                            child: Text(
+                              promo.validUntil,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.right,
+                              style: context.textTheme.labelSmall?.copyWith(
+                                color: AppColors.cream.withValues(alpha: 0.72),
+                              ),
                             ),
                           ),
                         ],
@@ -79,30 +86,34 @@ class PromoCarousel extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.md,
-                              vertical: AppSpacing.xs,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.brass.withValues(alpha: 0.22),
-                              borderRadius: AppRadii.full,
-                              border: Border.all(
-                                color:
-                                    AppColors.brassLight.withValues(alpha: 0.5),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm + 2,
+                                vertical: AppSpacing.xs,
                               ),
-                            ),
-                            child: Text(
-                              'CODE: ${promo.code}',
-                              style: context.textTheme.labelSmall?.copyWith(
-                                color: AppColors.brassLight,
-                                fontWeight: FontWeight.w700,
+                              decoration: BoxDecoration(
+                                color: AppColors.brass.withValues(alpha: 0.22),
+                                borderRadius: AppRadii.full,
+                                border: Border.all(
+                                  color: AppColors.brassLight
+                                      .withValues(alpha: 0.5),
+                                ),
+                              ),
+                              child: Text(
+                                'CODE: ${promo.code}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.textTheme.labelSmall?.copyWith(
+                                  color: AppColors.brassLight,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
                           const Spacer(),
                           Text(
-                            'Tap to copy',
+                            'Copy',
                             style: context.textTheme.labelSmall?.copyWith(
                               color: AppColors.cream.withValues(alpha: 0.8),
                             ),

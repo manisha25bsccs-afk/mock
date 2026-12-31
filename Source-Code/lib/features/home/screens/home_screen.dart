@@ -116,12 +116,14 @@ class HomeScreen extends ConsumerWidget {
             subtitle: 'Tap any offer to copy its code',
           ),
           const SizedBox(height: AppSpacing.md),
-          PromoCarousel(
-            promos: MockHomeData.promos,
-            activeIndex: homeState.activePromoIndex,
-            onPageChanged: (index) =>
-                ref.read(homeControllerProvider.notifier).setPromoIndex(index),
-            onApplyPromo: (promo) => _copyPromo(context, promo),
+          FadeSlideIn(
+            child: PromoCarousel(
+              promos: MockHomeData.promos,
+              activeIndex: homeState.activePromoIndex,
+              onPageChanged: (index) =>
+                  ref.read(homeControllerProvider.notifier).setPromoIndex(index),
+              onApplyPromo: (promo) => _copyPromo(context, promo),
+            ),
           ),
           const SizedBox(height: AppSpacing.xxl),
 
